@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>НейроРадио 24/7 v3.0 — Глобальная ИИ-Сфера (Аналитика · Развлекательные Шоу · Динамические Плейлисты)</title>
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-panel: #0f131d;
+      --bg-card: #151b29;
+      --border: #232c43;
+      --accent-cyan: #00f0ff;
+      --accent-violet: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #131a2e 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 22px 40px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(15, 19, 29, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .on-air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #c4b5fd;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .on-air-badge.live {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--accent-emerald);
+      color: #34d399;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.28);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    .brand-title h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #fff, var(--accent-cyan), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .clock-pill {
+      font-family: 'Consolas', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 1080px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+    }
+
+    .deck-box {
+      background: radial-gradient(circle at 50% 35%, #16203a 0%, #0b0e17 75%);
+      border: 1px solid #283454;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .player-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border-color: var(--accent-cyan);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 240, 255, 0.25);
+    }
+
+    .btn-primary.playing {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .orb-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 6px 10px;
+      flex-wrap: wrap;
+    }
+
+    #orbCanvas {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .orb-telemetry {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .orb-status-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .phase-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .phase-card.active-dj {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .phase-card.active-music {
+      border-color: var(--accent-violet);
+      background: rgba(139, 92, 246, 0.1);
+    }
+
+    .phase-label {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-cyan);
+      transition: width 0.25s linear;
+    }
+
+    .playlist-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .playlist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .playlist-tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pl-track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 13px;
+    }
+
+    .pl-track-row:hover {
+      border-color: rgba(0, 240, 255, 0.35);
+      background: rgba(0, 240, 255, 0.05);
+    }
+
+    .pl-track-row.active {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.11);
+    }
+
+    .mini-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .teleprompter {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rubric-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+    }
+
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dialogue-line {
+      background: rgba(7, 9, 14, 0.6);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 10px 13px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+    }
+
+    .dialogue-line.orion {
+      border-left-color: var(--accent-violet);
+    }
+
+    .speaker-name {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+      display: block;
+      color: var(--accent-cyan);
+    }
+
+    .dialogue-line.orion .speaker-name {
+      color: #c4b5fd;
+    }
+
+    .news-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .news-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .news-source-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .news-source-card a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .step-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .step-item.active {
+      border-color: var(--accent-amber);
+      color: #fff;
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .step-item.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .step-num {
+      font-weight: 800;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .pipeline-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+    }
+
+    .pipeline-banner strong {
+      color: var(--accent-cyan);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .decisions-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .decision-row {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .decision-row span.d-label {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .queue-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ready-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 1080px) {
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .scroll-list {
+      max-height: 125px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .list-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 1200;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 880px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      gap: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .cache-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 6px;
+      max-height: 55vh;
+    }
+
+    .cache-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fb7185;
+    }
+
+    .btn-danger:hover {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div id="onAirBadge" class="on-air-badge">
+          <span class="pulse-dot"></span>
+          <span id="onAirText">НЕЙРО-СФЕРА ГОТОВА</span>
+        </div>
+        <div class="brand-title">
+          <h1>НЕЙРОРАДИО 24/7 · CORE v3.0</h1>
+          <p id="showNameText">Глобальный эфир · Развлекательные шоу · Аналитика и наука · Динамические сеты (1–5 треков)</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="pill" id="formatPill">🌐 Глобальный поток: без привязки к региону и времени</div>
+        <button class="btn" id="catalogPill" onclick="openCacheModal()" style="padding:6px 13px;font-size:12.5px;border-color:var(--accent-cyan);">
+          🎵 Треков в кэше: -- · Управлять ⚙
+        </button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔮 Говорящая Нейро-Сфера и Динамический Плейлист</div>
+          <span id="engineBadge" class="mini-badge">AI Neural Core v3.0</span>
+        </div>
+
+        <div class="deck-box">
+          <div class="player-top-bar">
+            <div class="btn-group">
+              <button id="playBtn" class="btn btn-primary" onclick="toggleBroadcast()">
+                ▶️ Активировать поток 24/7
+              </button>
+              <button class="btn" onclick="skipToNextTrackInPlaylist()" title="Переключить на следующий трек внутри текущего плейлиста">
+                ⏯ Следующий трек сета
+              </button>
+              <button class="btn" onclick="skipToNextSegment()" title="Перейти сразу к следующей программе или выпуску">
+                ⏭ Следующий выпуск
+              </button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--text-muted);flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--accent-cyan);font-weight:700;" title="Крутить только информационные, научные и развлекательные блоки подряд без музыки">
+                <input type="checkbox" id="talkOnlyCheck" onchange="toggleTalkOnlyMode(this.checked)" />
+                🎙️ Без музыки (только программы)
+              </label>
+              <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#c4b5fd;font-weight:700;" title="Крутить только музыку подряд без голосовых вставок и программ">
+                <input type="checkbox" id="musicOnlyCheck" onchange="toggleMusicOnlyMode(this.checked)" />
+                🎵 Только музыка (без программ)
+              </label>
+              <div style="display:flex;align-items:center;gap:5px;" title="Общая громкость">
+                <span>🔊 Общ:</span>
+                <input id="volSlider" type="range" min="0" max="1" step="0.02" value="0.95" style="width:75px;" oninput="updateMasterVolume(this.value)" />
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;" title="Громкость музыки относительно голоса Нейро-Сферы">
+                <span>🎵 Муз:</span>
+                <input id="musicRatioSlider" type="range" min="0.15" max="1.0" step="0.02" value="0.52" style="width:75px;" oninput="updateMusicRatio(this.value)" />
+              </div>
+              <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="talkoverCheck" checked />
+                Плавный вход
+              </label>
+            </div>
+          </div>
+
+          <div class="orb-stage">
+            <canvas id="orbCanvas" width="320" height="320"></canvas>
+
+            <div class="orb-telemetry">
+              <div id="orbStateTitle" class="orb-status-title">✨ НЕЙРО-ЯДРО В ОЖИДАНИИ АКТИВАЦИИ</div>
+
+              <div id="phaseDjCard" class="phase-card">
+                <div class="phase-label">
+                  <span id="djPhaseTitle">1. 🧠 Выпуск Нейро-Сферы (Аналитика / Шоу / Наука)</span>
+                  <span id="djTimeLabel">0:00 / 0:00</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div id="djProgressBar" class="progress-bar-fill"></div>
+                </div>
+              </div>
+
+              <div id="phaseMusicCard" class="phase-card">
+                <div class="phase-label">
+                  <span id="musicPhaseTitle">2. 🎵 Динамический плейлист (от 0 до 10 треков по решению ИИ)</span>
+                  <span id="musicTimeLabel">0:00 / 0:00</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div id="musicProgressBar" class="progress-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playlist-box">
+          <div class="playlist-header">
+            <span>🎶 Плейлист текущего блока (от 0 до 10 треков · либо серия программ подряд):</span>
+            <span id="playlistCounter" style="color:var(--accent-cyan);">--</span>
+          </div>
+          <div id="playlistContainer" class="playlist-tracks"></div>
+        </div>
+
+        <div class="teleprompter">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="rubricTag" class="rubric-tag">ВЫПУСК В ЭФИРЕ</span>
+            <span style="font-size:11.5px;color:var(--text-muted);">Фонетическая адаптация: активна (100% RU)</span>
+          </div>
+          <div id="dialogueContainer" class="dialogue-list"></div>
+          <div id="newsCardsContainer" class="news-cards-grid"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">⚙️ Конвейер подготовки: Как ИИ готовит следующий блок</div>
+          <span id="pipelineUpdated" class="mini-badge">--:--:--</span>
+        </div>
+
+        <div class="stepper">
+          <div id="step1" class="step-item">
+            <span class="step-num">ШАГ 1</span>
+            Выбор шоу / Контент
+          </div>
+          <div id="step2" class="step-item">
+            <span class="step-num">ШАГ 2</span>
+            Размер сета (1–5)
+          </div>
+          <div id="step3" class="step-item">
+            <span class="step-num">ШАГ 3</span>
+            Сценарий + Фонетика
+          </div>
+          <div id="step4" class="step-item">
+            <span class="step-num">ШАГ 4</span>
+            Синтез Сферы (DSP)
+          </div>
+        </div>
+
+        <div class="pipeline-banner">
+          <strong id="pipelineStageLabel">Инициализация...</strong>
+          <span id="pipelineStageDetail" style="color: var(--text-muted);">Мониторинг глобальных лент и программ</span>
+        </div>
+
+        <div>
+          <div style="font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #cbd5e1;">
+            📋 Решения Нейро-Ядра по текущему блоку:
+          </div>
+          <div class="decisions-box">
+            <div class="decision-row">
+              <span class="d-label">1. Выбор формата программы и контента (Шоу / Наука / Мир)</span>
+              <div id="decInfo">—</div>
+            </div>
+            <div class="decision-row">
+              <span class="d-label">2. Расчет длины плейлиста (1–5 треков) и подбор музыки</span>
+              <div id="decMusic">—</div>
+            </div>
+            <div class="decision-row">
+              <span class="d-label">3. Структура программы и фонетическая транскрипция</span>
+              <div id="decScript">—</div>
+            </div>
+            <div class="decision-row">
+              <span class="d-label">4. Аудио-синтез Нейро-Сферы</span>
+              <div id="decAudio">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #cbd5e1;">
+            ⏭ Предзагруженные программы и плейлисты в очереди:
+          </div>
+          <div id="upNextContainer" class="queue-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔍 Заказать музыку с YouTube или тему шоу</div>
+        </div>
+        <div class="form-group">
+          <label>Найти и добавить трек с YouTube прямо в текущий плейлист:</label>
+          <div class="input-row">
+            <input id="ytSearchInput" type="text" placeholder="Например: Röyksopp, Depeche Mode, Bonobo, Кино..." onkeydown="if(event.key==='Enter') searchYoutubeNow()" />
+            <button class="btn btn-primary" onclick="searchYoutubeNow()">+ YouTube</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Задать тему для следующего выпуска (развлекательную или аналитическую):</label>
+          <div class="input-row">
+            <input id="customTopicInput" type="text" placeholder="Например: Расскажи про парадокс Ферми или квантовые компьютеры" onkeydown="if(event.key==='Enter') sendCustomTopic()" />
+            <button class="btn" onclick="sendCustomTopic()">В эфир</button>
+          </div>
+        </div>
+        <div id="pendingRequestsBox" style="font-size: 12px; color: var(--accent-amber);"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🎛️ Формат Программ, Масштаб и Музыкальный вектор</div>
+        </div>
+        <div class="form-group">
+          <label>Приоритет программ и плотность треков (0–10 треков):</label>
+          <select id="focusSelect" onchange="onFocusSelectChange()">
+            <option value="balanced">🎭 Баланс: Шоу + Аналитика + Серии программ + Сеты (0–10 треков)</option>
+            <option value="entertainment">🎪 Больше развлекательных программ, парадоксов и серий шоу подряд</option>
+            <option value="analytics">🌍 Фокус на глобальную аналитику, экономику и науку (блоки подряд)</option>
+            <option value="music_max">🎧 Большой музыкальный марафон (сеты по 7–10 треков подряд)</option>
+            <option value="news_only">📰 Только новости (мировая повестка, экономика, наука и технологии)</option>
+            <option value="custom_news">🗞️ Только новости по своей теме (указать тему ниже)</option>
+            <option value="custom">✨ Свой тематический вектор программ (указать тему ниже)</option>
+          </select>
+          <div class="input-row" style="margin-top:4px;">
+            <input id="customFocusInput" type="text" placeholder="Своя тема: напр. Киберпанк, Квантовые компьютеры, SpaceX, Нейросети..." onkeydown="if(event.key==='Enter') applyCustomFocus()" />
+            <button class="btn" onclick="applyCustomFocus()">Применить</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Масштаб и глубина разговорных выпусков:</label>
+          <select id="depthSelect" onchange="saveStationSettings()">
+            <option value="dynamic">⚡ Динамический масштаб (от 4 до 7 внутренних блоков в выпуске)</option>
+            <option value="deep">📚 Глубокие многоблочные выпуски (6–7 блоков внутри программы, 2.5–4 мин)</option>
+            <option value="compact">⏱ Компактные включения (3–4 блока внутри программы)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Музыкальный вектор поиска на YouTube:</label>
+          <select id="vibeSelect" onchange="onVibeSelectChange()">
+            <option value="auto">🌐 Универсальный поток (Electronic / Indie / Synth / Chill)</option>
+            <option value="synthwave">🌆 Synthwave / Retrowave / Outrun</option>
+            <option value="chill">🌙 Ambient / Downtempo / Deep Chill</option>
+            <option value="upbeat">⚡ Энергичный Электро-Инди / Nu-Disco</option>
+            <option value="jazz">🎷 Nu-Jazz / Instrumental Lounge</option>
+            <option value="custom">✨ Свой кастомный вектор (указать жанр / артистов ниже)</option>
+          </select>
+          <div class="input-row" style="margin-top:4px;">
+            <input id="customVibeInput" type="text" placeholder="Свой вектор YouTube: напр. Dark Synthwave, Perturbator, City Pop..." onkeydown="if(event.key==='Enter') applyCustomVibe()" />
+            <button class="btn" onclick="applyCustomVibe()">Применить</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Голосовой модуль ИИ-Сферы (CMUdict фонетика + DSP):</label>
+          <select id="hostSelect" onchange="saveStationSettings()">
+            <option value="duet">🔮 Двухъядерный синтез: Сфера Аура + Сфера Орион</option>
+            <option value="aura">✨ Только Сфера Аура (Кристальный спектр)</option>
+            <option value="orion">🌌 Только Сфера Орион (Глубокий спектр)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📡 Глобальные информационные и научные ленты</div>
+        </div>
+        <div class="input-row">
+          <input id="rssNameInput" type="text" placeholder="Источник" style="flex:0.42;" />
+          <input id="rssUrlInput" type="text" placeholder="https://.../rss (Мир / Наука / Тех)" style="flex:0.58;" />
+          <button class="btn" onclick="addRssFeed()">+</button>
+        </div>
+        <div id="rssListContainer" class="scroll-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="cacheModal" class="modal-backdrop" onclick="if(event.target===this) closeCacheModal()">
+    <div class="modal-box">
+      <div class="panel-header">
+        <div class="panel-title">🎵 Управление кэшем треков (YouTube AI + Локальная фонотека)</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="file" id="mp3UploadInput" accept=".mp3,.m4a,.wav,.ogg,.flac" style="display:none;" onchange="uploadMp3File(this)" />
+          <button class="btn" style="padding:6px 12px;font-size:12px;" onclick="document.getElementById('mp3UploadInput').click()">
+            📁 Загрузить свой файл
+          </button>
+          <button class="btn" style="padding:6px 12px;font-size:12px;" onclick="closeCacheModal()">✕ Закрыть</button>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input id="cacheFilterInput" type="text" placeholder="Фильтр по названию, исполнителю или источнику (например: YouTube, Moderat, Bicep)..." oninput="renderCacheList()" />
+      </div>
+
+      <div id="cacheListContainer" class="cache-list"></div>
+    </div>
+  </div>
+
+  <audio id="djAudio" crossorigin="anonymous"></audio>
+  <audio id="musicAudio" crossorigin="anonymous"></audio>
+
+  <script>
+    let isBroadcasting = false;
+    let currentSegmentId = null;
+    let activePhase = 'idle'; // 'dj' | 'music' | 'idle'
+    let currentPlaylist = [];
+    let currentPlaylistIndex = 0;
+    let cachedCatalog = [];
+    let talkoverTriggered = false;
+    let masterVolume = 0.95;
+    let musicRatio = 0.52;
+    let advancingLock = false;
+
+    let audioCtx = null;
+    let analyser = null;
+    let djGainNode = null;
+    let musicGainNode = null;
+    let orbPhase = 0;
+
+    const djAudio = document.getElementById('djAudio');
+    const musicAudio = document.getElementById('musicAudio');
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3800);
+    }
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function initAudioGraph() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+
+      const djSource = audioCtx.createMediaElementSource(djAudio);
+      const musicSource = audioCtx.createMediaElementSource(musicAudio);
+
+      djGainNode = audioCtx.createGain();
+      musicGainNode = audioCtx.createGain();
+      // Усиливаем голос Сферы через WebAudio Gain, чтобы он звучал наравне с мастерингом треков YouTube
+      djGainNode.gain.value = 1.35;
+      musicGainNode.gain.value = 1.0;
+
+      djSource.connect(djGainNode);
+      musicSource.connect(musicGainNode);
+      djGainNode.connect(analyser);
+      musicGainNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+    }
+
+    function startOrbVisualizer() {
+      const canvas = document.getElementById('orbCanvas');
+      const ctx = canvas.getContext('2d');
+      const bufferLength = 64;
+      const dataArray = new Uint8Array(bufferLength);
+
+      function renderOrb() {
+        requestAnimationFrame(renderOrb);
+        orbPhase += 0.035;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let avgEnergy = 8;
+        if (analyser && isBroadcasting) {
+          analyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < bufferLength; i++) sum += dataArray[i];
+          avgEnergy = sum / bufferLength;
+        }
+
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const baseRadius = 62 + (avgEnergy / 255) * 34;
+
+        const primaryColor = activePhase === 'dj' ? '0, 240, 255' : '139, 92, 246';
+        const secondaryColor = activePhase === 'dj' ? '16, 185, 129' : '0, 240, 255';
+
+        const outerGrad = ctx.createRadialGradient(cx, cy, baseRadius * 0.2, cx, cy, baseRadius * 1.75);
+        outerGrad.addColorStop(0, `rgba(${primaryColor}, 0.55)`);
+        outerGrad.addColorStop(0.55, `rgba(${secondaryColor}, 0.18)`);
+        outerGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = outerGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseRadius * 1.75, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let layer = 0; layer < 2; layer++) {
+          ctx.beginPath();
+          const points = 64;
+          for (let i = 0; i <= points; i++) {
+            const angle = (i / points) * Math.PI * 2;
+            const freqVal = analyser && isBroadcasting ? dataArray[i % 32] : 10;
+            const waveOffset =
+              Math.sin(angle * 5 + orbPhase * (layer === 0 ? 1.4 : -1.1)) * (4 + (freqVal / 255) * 18) +
+              Math.cos(angle * 3 - orbPhase) * (3 + (avgEnergy / 255) * 10);
+            const r = baseRadius * (layer === 0 ? 1.0 : 0.82) + waveOffset;
+            const x = cx + Math.cos(angle) * r;
+            const y = cy + Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+
+          const coreGrad = ctx.createRadialGradient(cx - 14, cy - 14, 8, cx, cy, baseRadius * 1.15);
+          if (layer === 0) {
+            coreGrad.addColorStop(0, '#ffffff');
+            coreGrad.addColorStop(0.35, `rgba(${primaryColor}, 0.85)`);
+            coreGrad.addColorStop(1, `rgba(${secondaryColor}, 0.25)`);
+            ctx.fillStyle = coreGrad;
+            ctx.fill();
+          }
+          ctx.strokeStyle = layer === 0 ? `rgba(255, 255, 255, 0.75)` : `rgba(${primaryColor}, 0.6)`;
+          ctx.lineWidth = layer === 0 ? 2.2 : 1.4;
+          ctx.stroke();
+        }
+      }
+      renderOrb();
+    }
+    startOrbVisualizer();
+
+    function updateMasterVolume(val) {
+      masterVolume = parseFloat(val);
+      djAudio.volume = masterVolume;
+      if (!talkoverTriggered || activePhase === 'music') {
+        musicAudio.volume = Math.min(1.0, masterVolume * musicRatio);
+      }
+    }
+
+    function updateMusicRatio(val) {
+      musicRatio = parseFloat(val);
+      if (!talkoverTriggered || activePhase === 'music') {
+        musicAudio.volume = Math.min(1.0, masterVolume * musicRatio);
+      }
+    }
+
+    async function toggleTalkOnlyMode(checked) {
+      if (checked && document.getElementById('musicOnlyCheck')) {
+        document.getElementById('musicOnlyCheck').checked = false;
+      }
+      await saveStationSettings();
+      renderPlaylistUI();
+      updatePhaseUI();
+      if (checked && activePhase === 'music') {
+        musicAudio.pause();
+        showToast('🎙️ Включен режим «Без музыки»: переходим сразу к следующей программе!');
+        skipToNextSegment();
+      } else if (checked) {
+        showToast('🎙️ Режим «Без музыки» активен: информационные и развлекательные блоки идут подряд.');
+      } else {
+        showToast('🎶 Стандартная сетка эфира восстановлена.');
+      }
+    }
+
+    async function toggleMusicOnlyMode(checked) {
+      if (checked && document.getElementById('talkOnlyCheck')) {
+        document.getElementById('talkOnlyCheck').checked = false;
+      }
+      await saveStationSettings();
+      if (checked && (!currentPlaylist || currentPlaylist.length === 0) && cachedCatalog.length > 0) {
+        currentPlaylist = cachedCatalog.slice(0, 8);
+      }
+      renderPlaylistUI();
+      updatePhaseUI();
+      if (checked) {
+        djAudio.pause();
+        showToast('🎵 Включен режим «Только музыка»: голосовые программы отключены, играют только треки!');
+        if (currentPlaylist && currentPlaylist.length > 0) {
+          playTrackAtIndex(0);
+        } else {
+          skipToNextSegment();
+        }
+      } else {
+        showToast('🎙️ Программы и ведущие снова включены в сетку эфира.');
+      }
+    }
+
+    async function toggleBroadcast() {
+      initAudioGraph();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+
+      const btn = document.getElementById('playBtn');
+      const badge = document.getElementById('onAirBadge');
+      const badgeText = document.getElementById('onAirText');
+
+      if (!isBroadcasting) {
+        isBroadcasting = true;
+        btn.innerHTML = '⏸ Пауза потока';
+        btn.classList.add('playing');
+        badge.classList.add('live');
+        badgeText.textContent = 'НЕЙРО-СФЕРА АКТИВНА';
+
+        if (activePhase === 'idle' && window._latestNowPlaying) {
+          startSegmentPlayback(window._latestNowPlaying);
+        } else if (activePhase === 'dj') {
+          djAudio.play().catch(() => {});
+        } else if (activePhase === 'music') {
+          musicAudio.play().catch(() => {});
+        }
+      } else {
+        isBroadcasting = false;
+        btn.innerHTML = '▶️ Продолжить поток';
+        btn.classList.remove('playing');
+        badge.classList.remove('live');
+        badgeText.textContent = 'НА ПАУЗЕ';
+        djAudio.pause();
+        musicAudio.pause();
+      }
+    }
+
+    function startSegmentPlayback(seg) {
+      if (!seg) return;
+      currentSegmentId = seg.id;
+      currentPlaylist = Array.isArray(seg.playlist) ? seg.playlist : [];
+      currentPlaylistIndex = 0;
+      talkoverTriggered = false;
+
+      const musicOnly = (document.getElementById('musicOnlyCheck') && document.getElementById('musicOnlyCheck').checked) || !!seg.music_only || !seg.dj_audio_url;
+      if (musicOnly && currentPlaylist.length === 0 && cachedCatalog.length > 0) {
+        currentPlaylist = cachedCatalog.slice(0, 8);
+      }
+
+      djAudio.pause();
+      musicAudio.pause();
+
+      if (musicOnly) {
+        document.getElementById('djProgressBar').style.width = '100%';
+        document.getElementById('djTimeLabel').textContent = 'ОТКЛ';
+        if (currentPlaylist.length > 0) {
+          playTrackAtIndex(0);
+        } else {
+          updatePhaseUI();
+          renderPlaylistUI();
+        }
+        return;
+      }
+
+      activePhase = 'dj';
+      djAudio.src = seg.dj_audio_url;
+      if (currentPlaylist.length > 0) {
+        musicAudio.src = currentPlaylist[0].audio_url || `/media/music/${currentPlaylist[0].filename}`;
+        musicAudio.load();
+      }
+
+      djAudio.volume = masterVolume;
+      musicAudio.volume = Math.min(1.0, masterVolume * musicRatio);
+
+      updatePhaseUI();
+      renderPlaylistUI();
+
+      if (isBroadcasting) {
+        djAudio.play().catch(err => console.warn('DJ play err:', err));
+      }
+    }
+
+    function playTrackAtIndex(idx) {
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      if (talkOnly || !currentPlaylist || idx < 0 || idx >= currentPlaylist.length) {
+        skipToNextSegment();
+        return;
+      }
+      currentPlaylistIndex = idx;
+      activePhase = 'music';
+      djAudio.pause();
+      document.getElementById('djProgressBar').style.width = '100%';
+
+      const tr = currentPlaylist[currentPlaylistIndex];
+      musicAudio.src = tr.audio_url || `/media/music/${tr.filename}`;
+      musicAudio.volume = Math.min(1.0, masterVolume * musicRatio);
+      updatePhaseUI();
+      renderPlaylistUI();
+
+      if (isBroadcasting) {
+        musicAudio.play().catch(err => console.warn('Music play err:', err));
+      }
+    }
+
+    function skipToNextTrackInPlaylist() {
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      if (talkOnly || !currentPlaylist || currentPlaylist.length === 0) {
+        skipToNextSegment();
+        return;
+      }
+      if (activePhase === 'dj') {
+        playTrackAtIndex(0);
+      } else if (currentPlaylistIndex + 1 < currentPlaylist.length) {
+        playTrackAtIndex(currentPlaylistIndex + 1);
+      } else {
+        skipToNextSegment();
+      }
+    }
+
+    function pluralTracks(n) {
+      if (!n || n <= 0) return '0 треков (серия программ)';
+      if (n === 1) return '1 трек';
+      if (n >= 2 && n <= 4) return `${n} трека`;
+      return `${n} треков`;
+    }
+
+    function updatePhaseUI() {
+      const djCard = document.getElementById('phaseDjCard');
+      const musicCard = document.getElementById('phaseMusicCard');
+      const orbTitle = document.getElementById('orbStateTitle');
+      const musicPhaseTitle = document.getElementById('musicPhaseTitle');
+      const djPhaseTitle = document.getElementById('djPhaseTitle');
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      const musicOnly = document.getElementById('musicOnlyCheck') && document.getElementById('musicOnlyCheck').checked;
+
+      djCard.classList.toggle('active-dj', activePhase === 'dj');
+      musicCard.classList.toggle('active-music', activePhase === 'music');
+
+      const totalTracks = currentPlaylist.length;
+      const curTrack = currentPlaylist[currentPlaylistIndex] || {};
+      const seg = window._latestNowPlaying || {};
+      const rTitle = seg.rubric_title || 'Выпуск Нейро-Сферы';
+      const blocksCount = (seg.lines || []).length;
+      if (djPhaseTitle) {
+        if (musicOnly || seg.music_only) {
+          djPhaseTitle.textContent = `1. 🔇 Голосовые программы отключены (активен режим «Только музыка»)`;
+        } else {
+          djPhaseTitle.textContent = `1. 🧠 ${rTitle} (${blocksCount} бл. внутри выпуска)`;
+        }
+      }
+
+      if (talkOnly || totalTracks === 0) {
+        musicPhaseTitle.textContent = `2. 🎙️ Без музыкальной паузы: сразу следом начнется следующая рубрика`;
+      } else {
+        musicPhaseTitle.textContent = `2. 🎵 Динамический сет (${pluralTracks(totalTracks)}): Трек ${currentPlaylistIndex + 1}/${totalTracks} (${curTrack.artist || ''} — ${curTrack.title || ''})`;
+      }
+
+      if (activePhase === 'dj') {
+        orbTitle.textContent = `🔮 НЕЙРО-СФЕРА В ЭФИРЕ: ${(rTitle).toUpperCase()}`;
+        orbTitle.style.color = '#00f0ff';
+      } else if (activePhase === 'music') {
+        orbTitle.textContent = `🎶 МУЗЫКАЛЬНЫЙ СЕТ (${currentPlaylistIndex + 1} ИЗ ${totalTracks}): ${curTrack.artist || ''} — ${curTrack.title || ''}`;
+        orbTitle.style.color = '#c4b5fd';
+      }
+    }
+
+    function renderPlaylistUI() {
+      const box = document.getElementById('playlistContainer');
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      if (talkOnly || currentPlaylist.length === 0) {
+        document.getElementById('playlistCounter').textContent = '0 треков · программы идут подряд';
+        box.innerHTML = `
+          <div style="padding:10px 12px;border-radius:9px;background:rgba(0,240,255,0.06);border:1px dashed rgba(0,240,255,0.35);font-size:12.5px;color:#cbd5e1;">
+            🎙️ <strong>Непрерывный поток программ:</strong> после завершения этого выпуска без музыкальной перебивки сразу запустится следующий информационный или развлекательный блок.
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('playlistCounter').textContent = `${pluralTracks(currentPlaylist.length)} в этом блоке`;
+      box.innerHTML = currentPlaylist.map((t, idx) => {
+        const isAct = activePhase === 'music' && idx === currentPlaylistIndex;
+        const ytLink = t.youtube_url
+          ? `<a href="${t.youtube_url}" target="_blank" class="mini-badge" onclick="event.stopPropagation()">YouTube ↗</a>`
+          : `<span class="mini-badge">${t.source || 'Audio'}</span>`;
+        return `
+          <div class="pl-track-row ${isAct ? 'active' : ''}" onclick="playTrackAtIndex(${idx})">
+            <div>
+              <strong>${idx + 1}. ${t.artist} — ${t.title}</strong>
+              <span style="color:var(--text-muted);font-size:11.5px;margin-left:8px;">${t.genre || ''}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${isAct ? '<span class="mini-badge" style="background:rgba(0,240,255,0.2);color:#00f0ff;">▶ ИГРАЕТ</span>' : ''}
+              ${ytLink}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    djAudio.addEventListener('timeupdate', () => {
+      const cur = djAudio.currentTime || 0;
+      const dur = djAudio.duration || 1;
+      const pct = Math.min(100, (cur / dur) * 100);
+      document.getElementById('djProgressBar').style.width = `${pct}%`;
+      document.getElementById('djTimeLabel').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+
+      const useTalkover = document.getElementById('talkoverCheck').checked;
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      const remaining = dur - cur;
+      if (!talkOnly && currentPlaylist.length > 0 && useTalkover && !talkoverTriggered && dur > 4.0 && remaining <= 2.2 && remaining > 0.1 && isBroadcasting) {
+        talkoverTriggered = true;
+        musicAudio.volume = Math.min(1.0, masterVolume * musicRatio * 0.2);
+        musicAudio.play().catch(() => {});
+      }
+    });
+
+    djAudio.addEventListener('ended', () => {
+      document.getElementById('djProgressBar').style.width = '100%';
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+
+      if (talkOnly || !currentPlaylist || currentPlaylist.length === 0) {
+        skipToNextSegment();
+        return;
+      }
+
+      activePhase = 'music';
+      currentPlaylistIndex = 0;
+      updatePhaseUI();
+      renderPlaylistUI();
+
+      if (!isBroadcasting) return;
+
+      const targetMusicVol = Math.min(1.0, masterVolume * musicRatio);
+      if (talkoverTriggered && !musicAudio.paused) {
+        let step = 0;
+        const fadeTimer = setInterval(() => {
+          step++;
+          const ratio = 0.2 + (0.8 * (step / 12));
+          musicAudio.volume = Math.min(targetMusicVol, targetMusicVol * ratio);
+          if (step >= 12) clearInterval(fadeTimer);
+        }, 100);
+      } else {
+        musicAudio.volume = targetMusicVol;
+        musicAudio.play().catch(() => {});
+      }
+    });
+
+    musicAudio.addEventListener('timeupdate', () => {
+      const cur = musicAudio.currentTime || 0;
+      const dur = musicAudio.duration || 1;
+      const pct = Math.min(100, (cur / dur) * 100);
+      document.getElementById('musicProgressBar').style.width = `${pct}%`;
+      document.getElementById('musicTimeLabel').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    });
+
+    musicAudio.addEventListener('ended', () => {
+      document.getElementById('musicProgressBar').style.width = '100%';
+      if (currentPlaylistIndex + 1 < currentPlaylist.length) {
+        playTrackAtIndex(currentPlaylistIndex + 1);
+      } else {
+        skipToNextSegment();
+      }
+    });
+
+    async function skipToNextSegment() {
+      if (advancingLock) return;
+      advancingLock = true;
+      try {
+        const res = await fetch('/api/next', { method: 'POST' });
+        const data = await res.json();
+        if (data.now_playing) {
+          window._latestNowPlaying = data.now_playing;
+          renderNowPlaying(data.now_playing);
+          startSegmentPlayback(data.now_playing);
+        }
+        await pollStatus();
+      } catch (e) {
+        console.error(e);
+      } finally {
+        advancingLock = false;
+      }
+    }
+
+    function renderNowPlaying(seg) {
+      if (!seg) return;
+      document.getElementById('showNameText').textContent = `${seg.show_name || 'Глобальный эфир'} · Развлекательные шоу, аналитика и динамические сеты`;
+      document.getElementById('engineBadge').textContent = seg.engine || 'AI Neural Core v3.0';
+      document.getElementById('rubricTag').textContent = seg.rubric_title || seg.rubric;
+
+      currentPlaylist = seg.playlist || (seg.track ? [seg.track] : []);
+      const fPill = document.getElementById('formatPill');
+      if (fPill) {
+        fPill.textContent = `🌐 ${seg.rubric_title || 'Глобальный поток'} · В сете: ${pluralTracks(currentPlaylist.length)}`;
+      }
+      renderPlaylistUI();
+      updatePhaseUI();
+
+      const dBox = document.getElementById('dialogueContainer');
+      const linesArr = seg.lines || [];
+      const musicOnly = (document.getElementById('musicOnlyCheck') && document.getElementById('musicOnlyCheck').checked) || !!seg.music_only;
+      if (musicOnly || linesArr.length === 0) {
+        dBox.innerHTML = `
+          <div style="padding:12px 14px;border-radius:9px;background:rgba(139,92,246,0.08);border:1px dashed rgba(139,92,246,0.4);font-size:13px;color:#e2e8f0;">
+            🎵 <strong>Режим «Только музыка (без программ)»:</strong> голосовые выпуски и ведущие отключены. Станция воспроизводит непрерывный поток музыкальных треков.
+          </div>
+        `;
+      } else {
+        dBox.innerHTML = linesArr.map((line, idx) => {
+          const isOrion = line.speaker === 'orion';
+          const subHeader = line.subtitle
+            ? `<div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.07);">📌 ${line.subtitle}</div>`
+            : '';
+          const pauseLabel = idx < linesArr.length - 1
+            ? `<div style="text-align:center;font-size:11px;color:var(--text-muted);padding:3px 0;opacity:0.75;">─── ✦ ${line.pause_after === 'chapter' ? 'Пауза между частями темы (1.6 сек)' : 'Атмосферная перебивка между темами (2.5 сек)'} ✦ ───</div>`
+            : '';
+          return `
+            <div class="dialogue-line ${isOrion ? 'orion' : 'aura'}">
+              <span class="speaker-name">${isOrion ? '🌌 СФЕРА ОРИОН (Глубокий спектр)' : '🔮 СФЕРА АУРА (Кристальный спектр)'}</span>
+              ${subHeader}
+              <div style="line-height:1.6;">${line.text}</div>
+            </div>
+            ${pauseLabel}
+          `;
+        }).join('');
+      }
+
+      const nBox = document.getElementById('newsCardsContainer');
+      const items = seg.news_items || [];
+      if (items.length === 0) {
+        nBox.style.display = 'none';
+        nBox.innerHTML = '';
+      } else {
+        nBox.style.display = 'grid';
+        nBox.innerHTML = items.map(n => {
+          const catBadge = n.category === 'economy' ? '📈 Мировая экономика'
+            : n.category === 'science' ? '🔬 Наука и Будущее'
+            : '🌍 Глобальная повестка';
+          return `
+            <div class="news-source-card">
+              <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:2px;">${catBadge} · ${n.source}</div>
+              <div style="font-weight:600;color:#fff;margin-bottom:3px;">${n.title}</div>
+              ${n.link ? `<a href="${n.link}" target="_blank">Открыть оригинал ↗</a>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const dec = seg.decisions || {};
+      document.getElementById('decInfo').textContent = dec.info_decision || '—';
+      document.getElementById('decMusic').textContent = dec.music_decision || '—';
+      document.getElementById('decScript').textContent = dec.script_decision || '—';
+      document.getElementById('decAudio').textContent = dec.audio_decision || '—';
+    }
+
+    async function pollStatus() {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+
+        if (data.catalog) {
+          cachedCatalog = data.catalog;
+          document.getElementById('catalogPill').textContent = `🎵 Треков в кэше (YT+Local): ${data.catalog.length} · Управлять ⚙`;
+          if (document.getElementById('cacheModal').classList.contains('open')) {
+            renderCacheList();
+          }
+        }
+
+        if (data.now_playing) {
+          window._latestNowPlaying = data.now_playing;
+          if (currentSegmentId !== data.now_playing.id) {
+            renderNowPlaying(data.now_playing);
+            if (isBroadcasting || activePhase === 'idle') {
+              currentSegmentId = data.now_playing.id;
+              if (isBroadcasting) startSegmentPlayback(data.now_playing);
+            }
+          }
+        }
+
+        if (data.pipeline) {
+          const p = data.pipeline;
+          document.getElementById('pipelineUpdated').textContent = p.updated_at || '';
+          document.getElementById('pipelineStageLabel').textContent = p.label || '';
+          document.getElementById('pipelineStageDetail').textContent = p.detail || '';
+
+          for (let i = 1; i <= 4; i++) {
+            const el = document.getElementById(`step${i}`);
+            el.classList.remove('active', 'done');
+            if (p.step === 5 || i < p.step) el.classList.add('done');
+            else if (i === p.step) el.classList.add('active');
+          }
+        }
+
+        const qBox = document.getElementById('upNextContainer');
+        const upNext = data.up_next || [];
+        if (upNext.length === 0) {
+          qBox.innerHTML = `
+            <div class="queue-item">
+              <div>
+                <strong>⏳ Подготовка следующей программы и динамического плейлиста...</strong>
+                <div style="color:var(--text-muted);font-size:11.5px;">Нейро-Ядро выбирает рубрику, рассчитывает число треков (1–5) и синтезирует голос</div>
+              </div>
+            </div>`;
+        } else {
+          qBox.innerHTML = upNext.map((seg, idx) => {
+            const plCount = (seg.playlist || []).length;
+            return `
+              <div class="queue-item">
+                <div>
+                  <strong style="color:#fff;display:block;">#${idx + 1} · ${seg.rubric_title} (${seg.dj_duration} сек)</strong>
+                  <span style="color:var(--text-muted);font-size:11.5px;">
+                    🎵 Плейлист (${pluralTracks(plCount)}): ${(seg.playlist || []).map(t => t.artist + ' — ' + t.title).join(' → ')}
+                  </span>
+                </div>
+                <span class="ready-pill">✓ ${pluralTracks(plCount).toUpperCase()}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        if (data.settings && !window._settingsInitialized) {
+          window._settingsInitialized = true;
+          document.getElementById('vibeSelect').value = data.settings.station_vibe || 'auto';
+          if (document.getElementById('customVibeInput')) {
+            document.getElementById('customVibeInput').value = data.settings.custom_vibe_query || '';
+          }
+          document.getElementById('hostSelect').value = data.settings.host_mode || 'duet';
+          if (document.getElementById('focusSelect')) {
+            document.getElementById('focusSelect').value = data.settings.program_focus || 'balanced';
+          }
+          if (document.getElementById('customFocusInput')) {
+            document.getElementById('customFocusInput').value = data.settings.custom_program_query || '';
+          }
+          if (document.getElementById('depthSelect')) {
+            document.getElementById('depthSelect').value = data.settings.segment_depth || 'dynamic';
+          }
+          if (document.getElementById('talkOnlyCheck')) {
+            document.getElementById('talkOnlyCheck').checked = !!data.settings.talk_only_mode;
+          }
+          if (document.getElementById('musicOnlyCheck')) {
+            document.getElementById('musicOnlyCheck').checked = !!data.settings.music_only_mode;
+          }
+          renderRssList(data.settings.rss_feeds || []);
+        }
+      } catch (e) {
+        console.warn('Status poll error:', e);
+      }
+    }
+
+    function renderRssList(feeds) {
+      const box = document.getElementById('rssListContainer');
+      box.innerHTML = feeds.map(f => `
+        <div class="list-row">
+          <span>${f.enabled ? '🟢' : '⚪'} <strong>${f.name}</strong></span>
+          <button class="btn" style="padding:3px 9px;font-size:11px;" onclick="toggleRss('${f.id}')">
+            ${f.enabled ? 'Выкл' : 'Вкл'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function searchYoutubeNow() {
+      const inp = document.getElementById('ytSearchInput');
+      const query = inp.value.trim();
+      if (!query) return;
+      inp.value = '';
+      showToast(`🔍 Ищу и загружаю с YouTube: «${query}»...`);
+      try {
+        const res = await fetch('/api/youtube/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query })
+        });
+        const data = await res.json();
+        if (data.ok && data.track) {
+          currentPlaylist.push(data.track);
+          renderPlaylistUI();
+          showToast(`🎵 Трек «${data.track.artist} — ${data.track.title}» скачан с YouTube и добавлен в сет!`);
+          pollStatus();
+        } else {
+          showToast('⚠️ Не удалось найти подходящий трек по запросу.');
+        }
+      } catch (e) {
+        showToast('⚠️ Ошибка при поиске на YouTube.');
+      }
+    }
+
+    async function sendCustomTopic() {
+      const inp = document.getElementById('customTopicInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      await fetch('/api/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: text })
+      });
+      showToast('⚡ Запрос передан Нейро-Ядру! Блок готовится первым в очередь.');
+      pollStatus();
+    }
+
+    function onFocusSelectChange() {
+      const focus = document.getElementById('focusSelect').value;
+      if (focus === 'custom' || focus === 'custom_news') {
+        const inp = document.getElementById('customFocusInput');
+        if (inp) inp.focus();
+      }
+      saveStationSettings();
+    }
+
+    async function applyCustomFocus() {
+      const inp = document.getElementById('customFocusInput');
+      const customVal = inp ? inp.value.trim() : '';
+      const sel = document.getElementById('focusSelect');
+      if (customVal && sel.value !== 'custom' && sel.value !== 'custom_news') {
+        sel.value = 'custom';
+      }
+      await saveStationSettings();
+      if (customVal) {
+        const label = sel.value === 'custom_news' ? 'Новости по теме' : 'Тематический вектор программ';
+        showToast(`✨ ${label} активирован: «${customVal}»`);
+      }
+    }
+
+    function onVibeSelectChange() {
+      const vibe = document.getElementById('vibeSelect').value;
+      if (vibe === 'custom') {
+        const inp = document.getElementById('customVibeInput');
+        if (inp) inp.focus();
+      }
+      saveStationSettings();
+    }
+
+    async function applyCustomVibe() {
+      const inp = document.getElementById('customVibeInput');
+      const customVal = inp ? inp.value.trim() : '';
+      if (customVal) {
+        document.getElementById('vibeSelect').value = 'custom';
+      }
+      await saveStationSettings();
+      if (customVal) {
+        showToast(`✨ Кастомный вектор YouTube активирован: «${customVal}»`);
+      }
+    }
+
+    async function saveStationSettings() {
+      const vibe = document.getElementById('vibeSelect').value;
+      const customVibeEl = document.getElementById('customVibeInput');
+      const custom_vibe_query = customVibeEl ? customVibeEl.value.trim() : '';
+      const host = document.getElementById('hostSelect').value;
+      const focusEl = document.getElementById('focusSelect');
+      const program_focus = focusEl ? focusEl.value : 'balanced';
+      const customFocusEl = document.getElementById('customFocusInput');
+      const custom_program_query = customFocusEl ? customFocusEl.value.trim() : '';
+      const depthEl = document.getElementById('depthSelect');
+      const segment_depth = depthEl ? depthEl.value : 'dynamic';
+      const talkOnlyEl = document.getElementById('talkOnlyCheck');
+      const talk_only_mode = talkOnlyEl ? talkOnlyEl.checked : false;
+      const musicOnlyEl = document.getElementById('musicOnlyCheck');
+      const music_only_mode = musicOnlyEl ? musicOnlyEl.checked : false;
+
+      await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          station_vibe: vibe,
+          custom_vibe_query,
+          host_mode: host,
+          program_focus,
+          custom_program_query,
+          segment_depth,
+          talk_only_mode,
+          music_only_mode
+        })
+      });
+      showToast('🎛️ Настройки программ, масштаба и музыкального вектора сохранены!');
+    }
+
+    async function toggleRss(feedId) {
+      const res = await fetch('/api/rss/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: feedId })
+      });
+      const data = await res.json();
+      renderRssList(data.rss_feeds || []);
+    }
+
+    async function addRssFeed() {
+      const name = document.getElementById('rssNameInput').value.trim();
+      const url = document.getElementById('rssUrlInput').value.trim();
+      if (!name || !url) return;
+      document.getElementById('rssNameInput').value = '';
+      document.getElementById('rssUrlInput').value = '';
+      const res = await fetch('/api/rss/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, url })
+      });
+      const data = await res.json();
+      renderRssList(data.rss_feeds || []);
+      showToast('📡 Новый источник подключен к монитору!');
+    }
+
+    function openCacheModal() {
+      document.getElementById('cacheModal').classList.add('open');
+      renderCacheList();
+    }
+
+    function closeCacheModal() {
+      document.getElementById('cacheModal').classList.remove('open');
+    }
+
+    function renderCacheList() {
+      const box = document.getElementById('cacheListContainer');
+      const q = (document.getElementById('cacheFilterInput').value || '').toLowerCase().trim();
+      const filtered = cachedCatalog.filter(t => {
+        if (!q) return true;
+        return (
+          (t.title || '').toLowerCase().includes(q) ||
+          (t.artist || '').toLowerCase().includes(q) ||
+          (t.source || '').toLowerCase().includes(q) ||
+          (t.filename || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        box.innerHTML = '<div style="padding:16px;color:var(--text-muted);text-align:center;">Ничего не найдено</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(t => {
+        const ytBadge = t.youtube_url
+          ? `<a href="${t.youtube_url}" target="_blank" class="mini-badge">YouTube ↗</a>`
+          : `<span class="mini-badge">${t.source || 'Local'}</span>`;
+        const safeFn = (t.filename || '').replace(/'/g, "\\'");
+        return `
+          <div class="cache-row">
+            <div style="flex:1;min-width:220px;">
+              <strong style="color:#fff;font-size:13.5px;">${t.artist} — ${t.title}</strong>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                ${ytBadge}
+                <span>Файл: ${t.filename}</span>
+                ${t.size_mb ? `<span>· ${t.size_mb} МБ</span>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn" style="padding:5px 10px;font-size:11.5px;" onclick="playFromCacheNow('${safeFn}')">
+                ▶ Включить сейчас
+              </button>
+              <button class="btn" style="padding:5px 10px;font-size:11.5px;" onclick="addFromCacheToSet('${safeFn}')">
+                ➕ В текущий сет
+              </button>
+              <button class="btn btn-danger" style="padding:5px 10px;font-size:11.5px;" onclick="deleteTrackFromCache('${safeFn}')">
+                🗑 Удалить
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playFromCacheNow(filename) {
+      const tr = cachedCatalog.find(t => t.filename === filename);
+      if (!tr) return;
+      currentPlaylist.push(tr);
+      renderPlaylistUI();
+      playTrackAtIndex(currentPlaylist.length - 1);
+      showToast(`▶ Запущен трек: ${tr.artist} — ${tr.title}`);
+    }
+
+    function addFromCacheToSet(filename) {
+      const tr = cachedCatalog.find(t => t.filename === filename);
+      if (!tr) return;
+      currentPlaylist.push(tr);
+      renderPlaylistUI();
+      showToast(`➕ Добавлен в текущий сет: ${tr.artist} — ${tr.title}`);
+    }
+
+    async function deleteTrackFromCache(filename) {
+      const res = await fetch('/api/music/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        cachedCatalog = data.catalog || [];
+        currentPlaylist = currentPlaylist.filter(t => t.filename !== filename);
+        renderPlaylistUI();
+        renderCacheList();
+        document.getElementById('catalogPill').textContent = `🎵 Треков в кэше (YT+Local): ${cachedCatalog.length} · Управлять ⚙`;
+        showToast(`🗑 Трек «${filename}» удален из кэша и заблокирован для повторной загрузки!`);
+      }
+    }
+
+    async function uploadMp3File(input) {
+      if (!input.files || !input.files[0]) return;
+      const formData = new FormData();
+      formData.append('file', input.files[0]);
+      showToast('⏳ Загрузка файла в кэш...');
+      const res = await fetch('/api/music/upload', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (data.ok) {
+        showToast(`🎵 Файл «${data.filename}» добавлен в фонотеку!`);
+        await pollStatus();
+        renderCacheList();
+      }
+    }
+
+    pollStatus();
+    setInterval(pollStatus, 2000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+flask>=3.0.0
+requests>=2.31.0
+feedparser>=6.0.10
+edge-tts>=6.1.9
+gTTS>=2.5.0
+yt-dlp>=2024.0.0
+pronouncing>=0.2.0
+numpy>=1.26.0
+imageio-ffmpeg>=0.5.1

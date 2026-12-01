@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+.venv/
+
+# Audio cache & downloaded tracks
+cache/
+music/*.mp3
+music/*.wav
+music/*.ogg
+music/*.m4a
+music/*.flac
+music/*.webm
+music/*.opus
+music/*.tmp
+music/*.part
+test_*.mp3
+*.log
+.DS_Store
+Thumbs.db

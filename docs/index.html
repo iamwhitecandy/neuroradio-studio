@@ -1,0 +1,3746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='40%25' cy='35%25' r='65%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='40%25' stop-color='%2300f0ff'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307090e'/%3E%3Ccircle cx='32' cy='32' r='20' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <title>NeuroRadio 24/7 v3.0 — Global AI Sphere (Analytics · Shows · Dynamic Playlists)</title>
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-panel: #0f131d;
+      --bg-card: #151b29;
+      --border: #232c43;
+      --accent-cyan: #00f0ff;
+      --accent-violet: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #131a2e 0%, var(--bg-dark) 65%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 16px 22px 40px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(15, 19, 29, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .on-air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.5);
+      color: #c4b5fd;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .on-air-badge.live {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--accent-emerald);
+      color: #34d399;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.28);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.82); }
+    }
+
+    .brand-title h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #fff, var(--accent-cyan), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-title p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .clock-pill {
+      font-family: 'Consolas', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 1080px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+    }
+
+    .deck-box {
+      background: radial-gradient(circle at 50% 35%, #16203a 0%, #0b0e17 75%);
+      border: 1px solid #283454;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .player-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      border-color: var(--accent-cyan);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 240, 255, 0.25);
+    }
+
+    .btn-primary.playing {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #34d399;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .orb-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 6px 10px;
+      flex-wrap: wrap;
+    }
+
+    #orbCanvas {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .orb-telemetry {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .orb-status-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .phase-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .phase-card.active-dj {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .phase-card.active-music {
+      border-color: var(--accent-violet);
+      background: rgba(139, 92, 246, 0.1);
+    }
+
+    .phase-label {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-cyan);
+      transition: width 0.25s linear;
+    }
+
+    .playlist-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .playlist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .playlist-tracks {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .pl-track-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-size: 13px;
+    }
+
+    .pl-track-row:hover {
+      border-color: rgba(0, 240, 255, 0.35);
+      background: rgba(0, 240, 255, 0.05);
+    }
+
+    .pl-track-row.active {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.11);
+    }
+
+    .mini-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .teleprompter {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rubric-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(0, 240, 255, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+    }
+
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .dialogue-line {
+      background: rgba(7, 9, 14, 0.6);
+      border-left: 3px solid var(--accent-cyan);
+      padding: 10px 13px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+    }
+
+    .dialogue-line.orion {
+      border-left-color: var(--accent-violet);
+    }
+
+    .speaker-name {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+      display: block;
+      color: var(--accent-cyan);
+    }
+
+    .dialogue-line.orion .speaker-name {
+      color: #c4b5fd;
+    }
+
+    .news-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 720px) {
+      .news-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .news-source-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .news-source-card a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .step-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .step-item.active {
+      border-color: var(--accent-amber);
+      color: #fff;
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .step-item.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .step-num {
+      font-weight: 800;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .pipeline-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+    }
+
+    .pipeline-banner strong {
+      color: var(--accent-cyan);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .decisions-box {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .decision-row {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    .decision-row span.d-label {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .queue-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ready-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 1080px) {
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .scroll-list {
+      max-height: 125px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .list-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13.5px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      display: none;
+      z-index: 1200;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 880px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      gap: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .cache-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 6px;
+      max-height: 55vh;
+    }
+
+    .cache-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fb7185;
+    }
+
+    .btn-danger:hover {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.25);
+    }
+
+    .demo-notice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.09), rgba(139, 92, 246, 0.12));
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      border-radius: 12px;
+      padding: 7px 16px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    .demo-notice-bar strong {
+      color: #e2e8f0;
+    }
+
+    .demo-notice-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .demo-notice-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--accent-cyan);
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 2px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .demo-lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(7, 9, 14, 0.72);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .demo-lang-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 2px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      letter-spacing: 0.4px;
+    }
+
+    .demo-lang-btn:hover {
+      color: #ffffff;
+    }
+
+    .demo-lang-btn.active {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.3), rgba(139, 92, 246, 0.45));
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="demo-notice-bar" role="status">
+      <span data-i18n-html="demoBanner">⚡ <strong>Interactive NeuroRadio 24/7 Demo</strong> — broadcast metadata, AI pipeline, and audio stream emulated locally in browser</span>
+      <div class="demo-notice-right">
+        <span class="demo-notice-tag" data-i18n="demoTag">Web Audio Synth · Local Mock</span>
+        <div class="demo-lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="demo-lang-btn active" data-lang-switch="en">EN</button>
+          <button type="button" class="demo-lang-btn" data-lang-switch="ru">RU</button>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <div class="brand">
+        <div id="onAirBadge" class="on-air-badge">
+          <span class="pulse-dot"></span>
+          <span id="onAirText">NEURO-SPHERE STANDBY</span>
+        </div>
+        <div class="brand-title">
+          <h1 data-i18n="brandTitle">NEURORADIO 24/7 · CORE v3.0</h1>
+          <p id="showNameText">Global Broadcast · Shows, Analytics &amp; Science · Dynamic Sets (1–5 tracks)</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="pill" id="formatPill">🌐 Global stream: region- and timezone-agnostic</div>
+        <button class="btn" id="catalogPill" onclick="openCacheModal()" style="padding:6px 13px;font-size:12.5px;border-color:var(--accent-cyan);">
+          🎵 Cached Tracks: -- · Manage ⚙
+        </button>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title" data-i18n="panelDeckTitle">🔮 Talking Neuro-Sphere &amp; Dynamic Playlist</div>
+          <span id="engineBadge" class="mini-badge">AI Neural Core v3.0</span>
+        </div>
+
+        <div class="deck-box">
+          <div class="player-top-bar">
+            <div class="btn-group">
+              <button id="playBtn" class="btn btn-primary" onclick="toggleBroadcast()">
+                ▶️ Start 24/7 Stream
+              </button>
+              <button class="btn" onclick="skipToNextTrackInPlaylist()" title="Skip to next track in current playlist" data-i18n="btnNextTrack" data-i18n-title="btnNextTrackTitle">
+                ⏯ Next Track
+              </button>
+              <button class="btn" onclick="skipToNextSegment()" title="Jump immediately to the next broadcast segment" data-i18n="btnNextSeg" data-i18n-title="btnNextSegTitle">
+                ⏭ Next Segment
+              </button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--text-muted);flex-wrap:wrap;">
+              <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--accent-cyan);font-weight:700;" title="Play talk, science, and entertainment segments back-to-back without music" data-i18n-title="lblTalkOnlyTitle">
+                <input type="checkbox" id="talkOnlyCheck" onchange="toggleTalkOnlyMode(this.checked)" />
+                <span data-i18n="lblTalkOnly">🎙️ Talk Only (No Music)</span>
+              </label>
+              <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:#c4b5fd;font-weight:700;" title="Play non-stop music tracks without voice segments" data-i18n-title="lblMusicOnlyTitle">
+                <input type="checkbox" id="musicOnlyCheck" onchange="toggleMusicOnlyMode(this.checked)" />
+                <span data-i18n="lblMusicOnly">🎵 Music Only (No Talk)</span>
+              </label>
+              <div style="display:flex;align-items:center;gap:5px;" title="Master volume" data-i18n-title="volMasterTitle">
+                <span data-i18n="volMaster">🔊 Master:</span>
+                <input id="volSlider" type="range" min="0" max="1" step="0.02" value="0.95" style="width:75px;" oninput="updateMasterVolume(this.value)" />
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;" title="Music volume relative to Neuro-Sphere voice" data-i18n-title="volMusicTitle">
+                <span data-i18n="volMusic">🎵 Music:</span>
+                <input id="musicRatioSlider" type="range" min="0.15" max="1.0" step="0.02" value="0.52" style="width:75px;" oninput="updateMusicRatio(this.value)" />
+              </div>
+              <label style="display:flex;align-items:center;gap:4px;cursor:pointer;">
+                <input type="checkbox" id="talkoverCheck" checked />
+                <span data-i18n="lblTalkover">Smooth talkover</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="orb-stage">
+            <canvas id="orbCanvas" width="320" height="320"></canvas>
+
+            <div class="orb-telemetry">
+              <div id="orbStateTitle" class="orb-status-title">✨ NEURO-CORE STANDING BY</div>
+
+              <div id="phaseDjCard" class="phase-card">
+                <div class="phase-label">
+                  <span id="djPhaseTitle">1. 🧠 Neuro-Sphere Segment (Analytics / Show / Science)</span>
+                  <span id="djTimeLabel">0:00 / 0:00</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div id="djProgressBar" class="progress-bar-fill"></div>
+                </div>
+              </div>
+
+              <div id="phaseMusicCard" class="phase-card">
+                <div class="phase-label">
+                  <span id="musicPhaseTitle">2. 🎵 Dynamic Playlist (0–10 tracks selected by AI)</span>
+                  <span id="musicTimeLabel">0:00 / 0:00</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div id="musicProgressBar" class="progress-bar-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="playlist-box">
+          <div class="playlist-header">
+            <span data-i18n="playlistHeader">🎶 Current Block Playlist (0–10 tracks · or back-to-back talk shows):</span>
+            <span id="playlistCounter" style="color:var(--accent-cyan);">--</span>
+          </div>
+          <div id="playlistContainer" class="playlist-tracks"></div>
+        </div>
+
+        <div class="teleprompter">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="rubricTag" class="rubric-tag">ON AIR SEGMENT</span>
+            <span style="font-size:11.5px;color:var(--text-muted);" data-i18n="phoneticBadge">Phonetic adaptation: active (CMUdict + DSP)</span>
+          </div>
+          <div id="dialogueContainer" class="dialogue-list"></div>
+          <div id="newsCardsContainer" class="news-cards-grid"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title" data-i18n="panelPipelineTitle">⚙️ Production Pipeline: How AI Prepares the Next Block</div>
+          <span id="pipelineUpdated" class="mini-badge">--:--:--</span>
+        </div>
+
+        <div class="stepper">
+          <div id="step1" class="step-item">
+            <span class="step-num" data-i18n="step1Num">STEP 1</span>
+            <span data-i18n="step1Desc">Show &amp; Topic</span>
+          </div>
+          <div id="step2" class="step-item">
+            <span class="step-num" data-i18n="step2Num">STEP 2</span>
+            <span data-i18n="step2Desc">Set Size (1–5)</span>
+          </div>
+          <div id="step3" class="step-item">
+            <span class="step-num" data-i18n="step3Num">STEP 3</span>
+            <span data-i18n="step3Desc">Script + Phonetics</span>
+          </div>
+          <div id="step4" class="step-item">
+            <span class="step-num" data-i18n="step4Num">STEP 4</span>
+            <span data-i18n="step4Desc">Audio Synthesis (DSP)</span>
+          </div>
+        </div>
+
+        <div class="pipeline-banner">
+          <strong id="pipelineStageLabel">Initializing...</strong>
+          <span id="pipelineStageDetail" style="color: var(--text-muted);">Monitoring global feeds and show rotation</span>
+        </div>
+
+        <div>
+          <div style="font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #cbd5e1;" data-i18n="decisionsHeading">
+            📋 Neuro-Core Decisions for Current Block:
+          </div>
+          <div class="decisions-box">
+            <div class="decision-row">
+              <span class="d-label" data-i18n="decLabel1">1. Show Format &amp; Content Selection (Show / Science / World)</span>
+              <div id="decInfo">—</div>
+            </div>
+            <div class="decision-row">
+              <span class="d-label" data-i18n="decLabel2">2. Playlist Size Calculation (1–5 Tracks) &amp; Music Curation</span>
+              <div id="decMusic">—</div>
+            </div>
+            <div class="decision-row">
+              <span class="d-label" data-i18n="decLabel3">3. Show Script Structure &amp; Phonetic Transcription</span>
+              <div id="decScript">—</div>
+            </div>
+            <div class="decision-row">
+              <span class="d-label" data-i18n="decLabel4">4. Neuro-Sphere Audio Synthesis</span>
+              <div id="decAudio">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: #cbd5e1;" data-i18n="queueHeading">
+            ⏭ Preloaded Shows &amp; Playlists in Queue:
+          </div>
+          <div id="upNextContainer" class="queue-list"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom-grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title" data-i18n="panelRequestTitle">🔍 Request YouTube Track or Custom Show Topic</div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblYtSearch">Search and add a track from YouTube directly into the active playlist:</label>
+          <div class="input-row">
+            <input id="ytSearchInput" type="text" placeholder="e.g. Röyksopp, Depeche Mode, Bonobo, Daft Punk..." data-i18n-placeholder="phYtSearch" onkeydown="if(event.key==='Enter') searchYoutubeNow()" />
+            <button class="btn btn-primary" onclick="searchYoutubeNow()">+ YouTube</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblCustomTopic">Queue a topic for the next show (entertainment or analytical):</label>
+          <div class="input-row">
+            <input id="customTopicInput" type="text" placeholder="e.g. Explain the Fermi Paradox or quantum computing" data-i18n-placeholder="phCustomTopic" onkeydown="if(event.key==='Enter') sendCustomTopic()" />
+            <button class="btn" onclick="sendCustomTopic()" data-i18n="btnQueueTopic">Queue</button>
+          </div>
+        </div>
+        <div id="pendingRequestsBox" style="font-size: 12px; color: var(--accent-amber);"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title" data-i18n="panelSettingsTitle">🎛️ Program Format, Depth &amp; Music Vector</div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblFocus">Program priority &amp; track density (0–10 tracks):</label>
+          <select id="focusSelect" onchange="onFocusSelectChange()">
+            <option value="balanced" data-i18n="optFocusBalanced">🎭 Balanced: Shows + Analytics + Talk Blocks + Sets (0–10 tracks)</option>
+            <option value="entertainment" data-i18n="optFocusEntertainment">🎪 More entertainment shows, paradoxes &amp; back-to-back episodes</option>
+            <option value="analytics" data-i18n="optFocusAnalytics">🌍 Focus on global analytics, economy &amp; science (back-to-back)</option>
+            <option value="music_max" data-i18n="optFocusMusicMax">🎧 Extended music marathon (sets of 7–10 tracks)</option>
+            <option value="news_only" data-i18n="optFocusNewsOnly">📰 News only (world affairs, economy, science &amp; tech)</option>
+            <option value="custom_news" data-i18n="optFocusCustomNews">🗞️ News only on a custom topic (specify below)</option>
+            <option value="custom" data-i18n="optFocusCustom">✨ Custom thematic vector (specify topic below)</option>
+          </select>
+          <div class="input-row" style="margin-top:4px;">
+            <input id="customFocusInput" type="text" placeholder="Custom topic: e.g. Cyberpunk, Quantum Computing, SpaceX, Neural Nets..." data-i18n-placeholder="phCustomFocus" onkeydown="if(event.key==='Enter') applyCustomFocus()" />
+            <button class="btn" onclick="applyCustomFocus()" data-i18n="btnApply">Apply</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblDepth">Talk segment depth &amp; length:</label>
+          <select id="depthSelect" onchange="saveStationSettings()">
+            <option value="dynamic" data-i18n="optDepthDynamic">⚡ Dynamic depth (4 to 7 dialogue blocks per episode)</option>
+            <option value="deep" data-i18n="optDepthDeep">📚 Deep multi-part episodes (6–7 blocks, 2.5–4 min)</option>
+            <option value="compact" data-i18n="optDepthCompact">⏱ Compact briefings (3–4 blocks per episode)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblVibe">YouTube music discovery vector:</label>
+          <select id="vibeSelect" onchange="onVibeSelectChange()">
+            <option value="auto" data-i18n="optVibeAuto">🌐 Universal Flow (Electronic / Indie / Synth / Chill)</option>
+            <option value="synthwave" data-i18n="optVibeSynthwave">🌆 Synthwave / Retrowave / Outrun</option>
+            <option value="chill" data-i18n="optVibeChill">🌙 Ambient / Downtempo / Deep Chill</option>
+            <option value="upbeat" data-i18n="optVibeUpbeat">⚡ Upbeat Electro-Indie / Nu-Disco</option>
+            <option value="jazz" data-i18n="optVibeJazz">🎷 Nu-Jazz / Instrumental Lounge</option>
+            <option value="custom" data-i18n="optVibeCustom">✨ Custom vector (specify genre / artists below)</option>
+          </select>
+          <div class="input-row" style="margin-top:4px;">
+            <input id="customVibeInput" type="text" placeholder="Custom YouTube vector: e.g. Dark Synthwave, Perturbator, City Pop..." data-i18n-placeholder="phCustomVibe" onkeydown="if(event.key==='Enter') applyCustomVibe()" />
+            <button class="btn" onclick="applyCustomVibe()" data-i18n="btnApply">Apply</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblHost">AI Sphere voice engine (CMUdict phonetics + DSP):</label>
+          <select id="hostSelect" onchange="saveStationSettings()">
+            <option value="duet" data-i18n="optHostDuet">🔮 Dual-Core Synthesis: Sphere Aura + Sphere Orion</option>
+            <option value="aura" data-i18n="optHostAura">✨ Sphere Aura Only (Crystal Spectrum)</option>
+            <option value="orion" data-i18n="optHostOrion">🌌 Sphere Orion Only (Deep Spectrum)</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title" data-i18n="panelRssTitle">📡 Global News &amp; Science Feeds</div>
+        </div>
+        <div class="input-row">
+          <input id="rssNameInput" type="text" placeholder="Source" data-i18n-placeholder="phRssName" style="flex:0.42;" />
+          <input id="rssUrlInput" type="text" placeholder="https://.../rss (World / Science / Tech)" data-i18n-placeholder="phRssUrl" style="flex:0.58;" />
+          <button class="btn" onclick="addRssFeed()">+</button>
+        </div>
+        <div id="rssListContainer" class="scroll-list"></div>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="cacheModal" class="modal-backdrop" onclick="if(event.target===this) closeCacheModal()">
+    <div class="modal-box">
+      <div class="panel-header">
+        <div class="panel-title" data-i18n="modalCacheTitle">🎵 Track Cache Manager (YouTube AI + Local Library)</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="file" id="mp3UploadInput" accept=".mp3,.m4a,.wav,.ogg,.flac" style="display:none;" onchange="uploadMp3File(this)" />
+          <button class="btn" style="padding:6px 12px;font-size:12px;" onclick="document.getElementById('mp3UploadInput').click()" data-i18n="btnUploadAudio">
+            📁 Upload Audio File
+          </button>
+          <button class="btn" style="padding:6px 12px;font-size:12px;" onclick="closeCacheModal()" data-i18n="btnCloseModal">✕ Close</button>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <input id="cacheFilterInput" type="text" placeholder="Filter by title, artist, or source (e.g. YouTube, Moderat, Bicep)..." data-i18n-placeholder="phCacheFilter" oninput="renderCacheList()" />
+      </div>
+
+      <div id="cacheListContainer" class="cache-list"></div>
+    </div>
+  </div>
+
+  <audio id="djAudio" crossorigin="anonymous"></audio>
+  <audio id="musicAudio" crossorigin="anonymous"></audio>
+
+  <script>
+    (function initNeuroRadioDemoMock() {
+      'use strict';
+
+      // --- Bilingual UI Dictionary (EN default, RU supported via ?lang=ru or toggle) ---
+      const UI_DICT = {
+        en: {
+          pageTitle: 'NeuroRadio 24/7 v3.0 — Global AI Sphere (Analytics · Shows · Dynamic Playlists)',
+          demoBanner: '⚡ <strong>Interactive NeuroRadio 24/7 Demo</strong> — broadcast metadata, AI pipeline, and audio stream emulated locally in browser',
+          demoTag: 'Web Audio Synth · Local Mock',
+          brandTitle: 'NEURORADIO 24/7 · CORE v3.0',
+          onAirStandby: 'NEURO-SPHERE STANDBY',
+          onAirLive: 'NEURO-SPHERE ON AIR',
+          onAirPaused: 'STREAM PAUSED',
+          showSubSuffix: 'Shows, analytics & dynamic sets',
+          showSubDefault: 'Global Broadcast',
+          formatDefault: 'Global stream',
+          formatInSet: 'In set',
+          catalogPill: '🎵 Cached Tracks (YT+Local): {count} · Manage ⚙',
+
+          panelDeckTitle: '🔮 Talking Neuro-Sphere & Dynamic Playlist',
+          btnStart: '▶️ Start 24/7 Stream',
+          btnPause: '⏸ Pause Stream',
+          btnResume: '▶️ Resume Stream',
+          btnNextTrack: '⏯ Next Track',
+          btnNextTrackTitle: 'Skip to next track in current playlist',
+          btnNextSeg: '⏭ Next Segment',
+          btnNextSegTitle: 'Jump immediately to the next broadcast segment',
+          lblTalkOnly: '🎙️ Talk Only (No Music)',
+          lblTalkOnlyTitle: 'Play talk, science, and entertainment segments back-to-back without music',
+          lblMusicOnly: '🎵 Music Only (No Talk)',
+          lblMusicOnlyTitle: 'Play non-stop music tracks without voice segments',
+          volMaster: '🔊 Master:',
+          volMasterTitle: 'Master volume',
+          volMusic: '🎵 Music:',
+          volMusicTitle: 'Music volume relative to Neuro-Sphere voice',
+          lblTalkover: 'Smooth talkover',
+
+          orbStandby: '✨ NEURO-CORE STANDING BY',
+          orbOnAir: '🔮 NEURO-SPHERE ON AIR: {rubric}',
+          orbMusicSet: '🎶 MUSIC SET ({idx} OF {total}): {artist} — {title}',
+          djMuted: '1. 🔇 Voice segments muted (Music Only mode active)',
+          djPhaseFmt: '1. 🧠 {title} ({count} blocks)',
+          djOff: 'OFF',
+          musicNoBreak: '2. 🎙️ No music break: jumping straight to the next show',
+          musicPhaseFmt: '2. 🎵 Dynamic Set ({tracks}): Track {idx}/{total} ({artist} — {title})',
+
+          playlistHeader: '🎶 Current Block Playlist (0–10 tracks · or back-to-back talk shows):',
+          playlistZeroCounter: '0 tracks · back-to-back shows',
+          playlistTalkOnlyHtml: '🎙️ <strong>Continuous talk stream:</strong> right after this segment ends, the next analytical or entertainment block starts immediately without a music break.',
+          playlistCountInBlock: '{tracks} in this block',
+          badgePlaying: '▶ PLAYING',
+          phoneticBadge: 'Phonetic adaptation: active (CMUdict + DSP)',
+          musicOnlyTeleprompter: '🎵 <strong>Music Only mode:</strong> voice segments and AI hosts are muted. The station plays a continuous stream of music tracks.',
+          speakerOrion: '🌌 SPHERE ORION (Deep Spectrum)',
+          speakerAura: '🔮 SPHERE AURA (Crystal Spectrum)',
+          pauseChapter: 'Chapter pause (1.6 sec)',
+          pauseTopic: 'Ambient stinger transition (2.5 sec)',
+          catEconomy: '📈 Global Economy',
+          catScience: '🔬 Science & Tech',
+          catWorld: '🌍 World Briefing',
+          openOriginal: 'Open source ↗',
+
+          panelPipelineTitle: '⚙️ Production Pipeline: How AI Prepares the Next Block',
+          step1Num: 'STEP 1',
+          step1Desc: 'Show & Topic',
+          step2Num: 'STEP 2',
+          step2Desc: 'Set Size (1–5)',
+          step3Num: 'STEP 3',
+          step3Desc: 'Script + Phonetics',
+          step4Num: 'STEP 4',
+          step4Desc: 'Audio Synthesis (DSP)',
+          decisionsHeading: '📋 Neuro-Core Decisions for Current Block:',
+          decLabel1: '1. Show Format & Content Selection (Show / Science / World)',
+          decLabel2: '2. Playlist Size Calculation (1–5 Tracks) & Music Curation',
+          decLabel3: '3. Show Script Structure & Phonetic Transcription',
+          decLabel4: '4. Neuro-Sphere Audio Synthesis',
+          queueHeading: '⏭ Preloaded Shows & Playlists in Queue:',
+          queuePreparingTitle: '⏳ Preparing next show and dynamic playlist...',
+          queuePreparingDesc: 'Neuro-Core is selecting a rubric, sizing the set (1–5 tracks), and synthesizing voices',
+          queuePlaylistLabel: '🎵 Playlist ({tracks}):',
+          secUnit: 's',
+
+          panelRequestTitle: '🔍 Request YouTube Track or Custom Show Topic',
+          lblYtSearch: 'Search and add a track from YouTube directly into the active playlist:',
+          phYtSearch: 'e.g. Röyksopp, Depeche Mode, Bonobo, Daft Punk...',
+          lblCustomTopic: 'Queue a topic for the next show (entertainment or analytical):',
+          phCustomTopic: 'e.g. Explain the Fermi Paradox or quantum computing',
+          btnQueueTopic: 'Queue',
+          pendingBanner: '⚡ Queued at #1: "{prompt}" — click "⏭ Next Segment" to launch immediately.',
+
+          panelSettingsTitle: '🎛️ Program Format, Depth & Music Vector',
+          lblFocus: 'Program priority & track density (0–10 tracks):',
+          optFocusBalanced: '🎭 Balanced: Shows + Analytics + Talk Blocks + Sets (0–10 tracks)',
+          optFocusEntertainment: '🎪 More entertainment shows, paradoxes & back-to-back episodes',
+          optFocusAnalytics: '🌍 Focus on global analytics, economy & science (back-to-back)',
+          optFocusMusicMax: '🎧 Extended music marathon (sets of 7–10 tracks)',
+          optFocusNewsOnly: '📰 News only (world affairs, economy, science & tech)',
+          optFocusCustomNews: '🗞️ News only on a custom topic (specify below)',
+          optFocusCustom: '✨ Custom thematic vector (specify topic below)',
+          phCustomFocus: 'Custom topic: e.g. Cyberpunk, Quantum Computing, SpaceX, Neural Nets...',
+          btnApply: 'Apply',
+          lblDepth: 'Talk segment depth & length:',
+          optDepthDynamic: '⚡ Dynamic depth (4 to 7 dialogue blocks per episode)',
+          optDepthDeep: '📚 Deep multi-part episodes (6–7 blocks, 2.5–4 min)',
+          optDepthCompact: '⏱ Compact briefings (3–4 blocks per episode)',
+          lblVibe: 'YouTube music discovery vector:',
+          optVibeAuto: '🌐 Universal Flow (Electronic / Indie / Synth / Chill)',
+          optVibeSynthwave: '🌆 Synthwave / Retrowave / Outrun',
+          optVibeChill: '🌙 Ambient / Downtempo / Deep Chill',
+          optVibeUpbeat: '⚡ Upbeat Electro-Indie / Nu-Disco',
+          optVibeJazz: '🎷 Nu-Jazz / Instrumental Lounge',
+          optVibeCustom: '✨ Custom vector (specify genre / artists below)',
+          phCustomVibe: 'Custom YouTube vector: e.g. Dark Synthwave, Perturbator, City Pop...',
+          lblHost: 'AI Sphere voice engine (CMUdict phonetics + DSP):',
+          optHostDuet: '🔮 Dual-Core Synthesis: Sphere Aura + Sphere Orion',
+          optHostAura: '✨ Sphere Aura Only (Crystal Spectrum)',
+          optHostOrion: '🌌 Sphere Orion Only (Deep Spectrum)',
+
+          panelRssTitle: '📡 Global News & Science Feeds',
+          phRssName: 'Source',
+          phRssUrl: 'https://.../rss (World / Science / Tech)',
+          rssOn: 'On',
+          rssOff: 'Off',
+
+          modalCacheTitle: '🎵 Track Cache Manager (YouTube AI + Local Library)',
+          btnUploadAudio: '📁 Upload Audio File',
+          btnCloseModal: '✕ Close',
+          phCacheFilter: 'Filter by title, artist, or source (e.g. YouTube, Moderat, Bicep)...',
+          cacheEmpty: 'No matching tracks found',
+          cacheFileLabel: 'File',
+          mbUnit: 'MB',
+          btnCachePlay: '▶ Play Now',
+          btnCacheAdd: '➕ Add to Set',
+          btnCacheDelete: '🗑 Delete',
+
+          // Pipeline & Toasts
+          pipeIdleLabel: 'Preload buffer full — Neuro-Core standing by',
+          pipeIdleDetail: 'Ready segments & playlists in queue: {count}/2 · Local demo simulator active',
+          pipeStep1Label: 'Step 1/4: Selecting show rubric & harvesting sources',
+          pipeStep2Label: 'Step 2/4: Sizing playlist & curating tracks',
+          pipeStep2Detail: 'Filtering local cache and active music vector...',
+          pipeStep3Label: 'Step 3/4: Writing script & phonetic transcription',
+          pipeStep3Detail: 'CMUdict adaptation of terms, entities & numbers...',
+          pipeStep4Label: 'Step 4/4: Neuro-Sphere DSP voice synthesis',
+          pipeStep4Detail: 'Mixing Aura & Orion voices + loudness mastering...',
+          pipeReasonNext: 'Advancing to next segment and replenishing preload buffer...',
+          pipeReasonCustom: 'Synthesizing priority special on: "{prompt}"',
+          pipeReasonSettings: 'Rebuilding upcoming queue to match updated station settings...',
+
+          toastTalkOnlySkip: '🎙️ Talk Only mode enabled: jumping straight to the next show.',
+          toastTalkOnlyOn: '🎙️ Talk Only mode active: analytical and entertainment blocks play back-to-back.',
+          toastStandardRestored: '🎶 Standard broadcast rotation restored.',
+          toastMusicOnlyOn: '🎵 Music Only mode active: voice segments muted, playing non-stop tracks.',
+          toastShowsRestored: '🎙️ Voice shows and AI hosts restored to the broadcast grid.',
+          toastYtSearching: '🔍 Searching and fetching from YouTube: "{query}"...',
+          toastYtAdded: '🎵 Track "{artist} — {title}" fetched from YouTube and added to the set.',
+          toastYtNotFound: '⚠️ Could not find a matching track for that query.',
+          toastYtErr: '⚠️ Error while searching YouTube.',
+          toastReqQueued: '⚡ Request queued at Neuro-Core! Preparing segment as #1 up next.',
+          toastFocusNews: 'Topic news filter',
+          toastFocusVector: 'Thematic program vector',
+          toastFocusApplied: '✨ {label} activated: "{val}"',
+          toastVibeApplied: '✨ Custom YouTube music vector activated: "{val}"',
+          toastSettingsSaved: '🎛️ Program format, depth, and music vector settings saved.',
+          toastRssAdded: '📡 New RSS feed added to the monitor.',
+          toastPlayCache: '▶ Now playing: {artist} — {title}',
+          toastAddCache: '➕ Added to active set: {artist} — {title}',
+          toastDeletedCache: '🗑 Track "{filename}" removed from cache and blocked from re-downloading.',
+          toastUploading: '⏳ Uploading audio file to local cache...',
+          toastUploaded: '🎵 File "{filename}" added to library.',
+          localTrackArtist: 'Local Track',
+          localTrackTitle: 'Custom Audio File'
+        },
+        ru: {
+          pageTitle: 'НейроРадио 24/7 v3.0 — Глобальная ИИ-Сфера (Аналитика · Развлекательные Шоу · Динамические Плейлисты)',
+          demoBanner: '⚡ <strong>Интерактивное демо NeuroRadio 24/7</strong> — эфирные метаданные, AI-конвейер и аудио-поток эмулируются локально в браузере',
+          demoTag: 'Web Audio Synth · Локальные данные',
+          brandTitle: 'НЕЙРОРАДИО 24/7 · CORE v3.0',
+          onAirStandby: 'НЕЙРО-СФЕРА ГОТОВА',
+          onAirLive: 'НЕЙРО-СФЕРА АКТИВНА',
+          onAirPaused: 'НА ПАУЗЕ',
+          showSubSuffix: 'Развлекательные шоу, аналитика и динамические сеты',
+          showSubDefault: 'Глобальный эфир',
+          formatDefault: 'Глобальный поток',
+          formatInSet: 'В сете',
+          catalogPill: '🎵 Треков в кэше (YT+Local): {count} · Управлять ⚙',
+
+          panelDeckTitle: '🔮 Говорящая Нейро-Сфера и Динамический Плейлист',
+          btnStart: '▶️ Активировать поток 24/7',
+          btnPause: '⏸ Пауза потока',
+          btnResume: '▶️ Продолжить поток',
+          btnNextTrack: '⏯ Следующий трек сета',
+          btnNextTrackTitle: 'Переключить на следующий трек внутри текущего плейлиста',
+          btnNextSeg: '⏭ Следующий выпуск',
+          btnNextSegTitle: 'Перейти сразу к следующей программе или выпуску',
+          lblTalkOnly: '🎙️ Без музыки (только программы)',
+          lblTalkOnlyTitle: 'Крутить только информационные, научные и развлекательные блоки подряд без музыки',
+          lblMusicOnly: '🎵 Только музыка (без программ)',
+          lblMusicOnlyTitle: 'Крутить только музыку подряд без голосовых вставок и программ',
+          volMaster: '🔊 Общ:',
+          volMasterTitle: 'Общая громкость',
+          volMusic: '🎵 Муз:',
+          volMusicTitle: 'Громкость музыки относительно голоса Нейро-Сферы',
+          lblTalkover: 'Плавный вход',
+
+          orbStandby: '✨ НЕЙРО-ЯДРО В ОЖИДАНИИ АКТИВАЦИИ',
+          orbOnAir: '🔮 НЕЙРО-СФЕРА В ЭФИРЕ: {rubric}',
+          orbMusicSet: '🎶 МУЗЫКАЛЬНЫЙ СЕТ ({idx} ИЗ {total}): {artist} — {title}',
+          djMuted: '1. 🔇 Голосовые программы отключены (активен режим «Только музыка»)',
+          djPhaseFmt: '1. 🧠 {title} ({count} бл. внутри выпуска)',
+          djOff: 'ОТКЛ',
+          musicNoBreak: '2. 🎙️ Без музыкальной паузы: сразу следом начнется следующая рубрика',
+          musicPhaseFmt: '2. 🎵 Динамический сет ({tracks}): Трек {idx}/{total} ({artist} — {title})',
+
+          playlistHeader: '🎶 Плейлист текущего блока (от 0 до 10 треков · либо серия программ подряд):',
+          playlistZeroCounter: '0 треков · программы идут подряд',
+          playlistTalkOnlyHtml: '🎙️ <strong>Непрерывный поток программ:</strong> после завершения этого выпуска без музыкальной перебивки сразу запустится следующий информационный или развлекательный блок.',
+          playlistCountInBlock: '{tracks} в этом блоке',
+          badgePlaying: '▶ ИГРАЕТ',
+          phoneticBadge: 'Фонетическая адаптация: активна (100% RU)',
+          musicOnlyTeleprompter: '🎵 <strong>Режим «Только музыка (без программ)»:</strong> голосовые выпуски и ведущие отключены. Станция воспроизводит непрерывный поток музыкальных треков.',
+          speakerOrion: '🌌 СФЕРА ОРИОН (Глубокий спектр)',
+          speakerAura: '🔮 СФЕРА АУРА (Кристальный спектр)',
+          pauseChapter: 'Пауза между частями темы (1.6 сек)',
+          pauseTopic: 'Атмосферная перебивка между темами (2.5 сек)',
+          catEconomy: '📈 Мировая экономика',
+          catScience: '🔬 Наука и Будущее',
+          catWorld: '🌍 Глобальная повестка',
+          openOriginal: 'Открыть оригинал ↗',
+
+          panelPipelineTitle: '⚙️ Конвейер подготовки: Как ИИ готовит следующий блок',
+          step1Num: 'ШАГ 1',
+          step1Desc: 'Выбор шоу / Контент',
+          step2Num: 'ШАГ 2',
+          step2Desc: 'Размер сета (1–5)',
+          step3Num: 'ШАГ 3',
+          step3Desc: 'Сценарий + Фонетика',
+          step4Num: 'ШАГ 4',
+          step4Desc: 'Синтез Сферы (DSP)',
+          decisionsHeading: '📋 Решения Нейро-Ядра по текущему блоку:',
+          decLabel1: '1. Выбор формата программы и контента (Шоу / Наука / Мир)',
+          decLabel2: '2. Расчет длины плейлиста (1–5 треков) и подбор музыки',
+          decLabel3: '3. Структура программы и фонетическая транскрипция',
+          decLabel4: '4. Аудио-синтез Нейро-Сферы',
+          queueHeading: '⏭ Предзагруженные программы и плейлисты в очереди:',
+          queuePreparingTitle: '⏳ Подготовка следующей программы и динамического плейлиста...',
+          queuePreparingDesc: 'Нейро-Ядро выбирает рубрику, рассчитывает число треков (1–5) и синтезирует голос',
+          queuePlaylistLabel: '🎵 Плейлист ({tracks}):',
+          secUnit: ' сек',
+
+          panelRequestTitle: '🔍 Заказать музыку с YouTube или тему шоу',
+          lblYtSearch: 'Найти и добавить трек с YouTube прямо в текущий плейлист:',
+          phYtSearch: 'Например: Röyksopp, Depeche Mode, Bonobo, Кино...',
+          lblCustomTopic: 'Задать тему для следующего выпуска (развлекательную или аналитическую):',
+          phCustomTopic: 'Например: Расскажи про парадокс Ферми или квантовые компьютеры',
+          btnQueueTopic: 'В эфир',
+          pendingBanner: '⚡ Подготовлен в очереди #1: «{prompt}» — нажмите «⏭ Следующий выпуск», чтобы запустить сразу.',
+
+          panelSettingsTitle: '🎛️ Формат Программ, Масштаб и Музыкальный вектор',
+          lblFocus: 'Приоритет программ и плотность треков (0–10 треков):',
+          optFocusBalanced: '🎭 Баланс: Шоу + Аналитика + Серии программ + Сеты (0–10 треков)',
+          optFocusEntertainment: '🎪 Больше развлекательных программ, парадоксов и серий шоу подряд',
+          optFocusAnalytics: '🌍 Фокус на глобальную аналитику, экономику и науку (блоки подряд)',
+          optFocusMusicMax: '🎧 Большой музыкальный марафон (сеты по 7–10 треков подряд)',
+          optFocusNewsOnly: '📰 Только новости (мировая повестка, экономика, наука и технологии)',
+          optFocusCustomNews: '🗞️ Только новости по своей теме (указать тему ниже)',
+          optFocusCustom: '✨ Свой тематический вектор программ (указать тему ниже)',
+          phCustomFocus: 'Своя тема: напр. Киберпанк, Квантовые компьютеры, SpaceX, Нейросети...',
+          btnApply: 'Применить',
+          lblDepth: 'Масштаб и глубина разговорных выпусков:',
+          optDepthDynamic: '⚡ Динамический масштаб (от 4 до 7 внутренних блоков в выпуске)',
+          optDepthDeep: '📚 Глубокие многоблочные выпуски (6–7 блоков внутри программы, 2.5–4 мин)',
+          optDepthCompact: '⏱ Компактные включения (3–4 блока внутри программы)',
+          lblVibe: 'Музыкальный вектор поиска на YouTube:',
+          optVibeAuto: '🌐 Универсальный поток (Electronic / Indie / Synth / Chill)',
+          optVibeSynthwave: '🌆 Synthwave / Retrowave / Outrun',
+          optVibeChill: '🌙 Ambient / Downtempo / Deep Chill',
+          optVibeUpbeat: '⚡ Энергичный Электро-Инди / Nu-Disco',
+          optVibeJazz: '🎷 Nu-Jazz / Instrumental Lounge',
+          optVibeCustom: '✨ Свой кастомный вектор (указать жанр / артистов ниже)',
+          phCustomVibe: 'Свой вектор YouTube: напр. Dark Synthwave, Perturbator, City Pop...',
+          lblHost: 'Голосовой модуль ИИ-Сферы (CMUdict фонетика + DSP):',
+          optHostDuet: '🔮 Двухъядерный синтез: Сфера Аура + Сфера Орион',
+          optHostAura: '✨ Только Сфера Аура (Кристальный спектр)',
+          optHostOrion: '🌌 Только Сфера Орион (Глубокий спектр)',
+
+          panelRssTitle: '📡 Глобальные информационные и научные ленты',
+          phRssName: 'Источник',
+          phRssUrl: 'https://.../rss (Мир / Наука / Тех)',
+          rssOn: 'Вкл',
+          rssOff: 'Выкл',
+
+          modalCacheTitle: '🎵 Управление кэшем треков (YouTube AI + Локальная фонотека)',
+          btnUploadAudio: '📁 Загрузить свой файл',
+          btnCloseModal: '✕ Закрыть',
+          phCacheFilter: 'Фильтр по названию, исполнителю или источнику (например: YouTube, Moderat, Bicep)...',
+          cacheEmpty: 'Ничего не найдено',
+          cacheFileLabel: 'Файл',
+          mbUnit: 'МБ',
+          btnCachePlay: '▶ Включить сейчас',
+          btnCacheAdd: '➕ В текущий сет',
+          btnCacheDelete: '🗑 Удалить',
+
+          pipeIdleLabel: 'Буфер предзагрузки полон — Нейро-Ядро в режиме ожидания',
+          pipeIdleDetail: 'Готово выпусков и плейлистов в очереди: {count}/2 · Демо-симулятор активен',
+          pipeStep1Label: 'Шаг 1/4: Выбор рубрики и сбор материала',
+          pipeStep2Label: 'Шаг 2/4: Расчёт размера сета и подбор треков',
+          pipeStep2Detail: 'Фильтрация кэша и музыкального вектора...',
+          pipeStep3Label: 'Шаг 3/4: Сценарий и фонетическая транскрипция',
+          pipeStep3Detail: 'CMUdict адаптация имён и терминов (100% RU)...',
+          pipeStep4Label: 'Шаг 4/4: Синтез Нейро-Сферы (DSP)',
+          pipeStep4Detail: 'Сведение голосов Аура и Орион + нормализация...',
+          pipeReasonNext: 'Переход к следующему выпуску и наполнение буфера очереди...',
+          pipeReasonCustom: 'Синтез спецвыпуска по запросу: «{prompt}»',
+          pipeReasonSettings: 'Пересборка очереди программ под новые параметры станции...',
+
+          toastTalkOnlySkip: '🎙️ Включен режим «Без музыки»: переходим сразу к следующей программе!',
+          toastTalkOnlyOn: '🎙️ Режим «Без музыки» активен: информационные и развлекательные блоки идут подряд.',
+          toastStandardRestored: '🎶 Стандартная сетка эфира восстановлена.',
+          toastMusicOnlyOn: '🎵 Включен режим «Только музыка»: голосовые программы отключены, играют только треки!',
+          toastShowsRestored: '🎙️ Программы и ведущие снова включены в сетку эфира.',
+          toastYtSearching: '🔍 Ищу и загружаю с YouTube: «{query}»...',
+          toastYtAdded: '🎵 Трек «{artist} — {title}» скачан с YouTube и добавлен в сет!',
+          toastYtNotFound: '⚠️ Не удалось найти подходящий трек по запросу.',
+          toastYtErr: '⚠️ Ошибка при поиске на YouTube.',
+          toastReqQueued: '⚡ Запрос передан Нейро-Ядру! Блок готовится первым в очередь.',
+          toastFocusNews: 'Новости по теме',
+          toastFocusVector: 'Тематический вектор программ',
+          toastFocusApplied: '✨ {label} активирован: «{val}»',
+          toastVibeApplied: '✨ Кастомный вектор YouTube активирован: «{val}»',
+          toastSettingsSaved: '🎛️ Настройки программ, масштаба и музыкального вектора сохранены!',
+          toastRssAdded: '📡 Новый источник подключен к монитору!',
+          toastPlayCache: '▶ Запущен трек: {artist} — {title}',
+          toastAddCache: '➕ Добавлен в текущий сет: {artist} — {title}',
+          toastDeletedCache: '🗑 Трек «{filename}» удален из кэша и заблокирован для повторной загрузки!',
+          toastUploading: '⏳ Загрузка файла в кэш...',
+          toastUploaded: '🎵 Файл «{filename}» добавлен в фонотеку!',
+          localTrackArtist: 'Локальный трек',
+          localTrackTitle: 'Пользовательский файл'
+        }
+      };
+
+      const initParams = new URLSearchParams(window.location.search);
+      const urlLang = (initParams.get('lang') || '').toLowerCase();
+      let currentLang = urlLang === 'ru' ? 'ru' : 'en';
+
+      function t(key, vars) {
+        const pack = UI_DICT[currentLang] || UI_DICT.en;
+        let str = pack[key] !== undefined ? pack[key] : (UI_DICT.en[key] !== undefined ? UI_DICT.en[key] : key);
+        if (vars && typeof str === 'string') {
+          Object.keys(vars).forEach((k) => {
+            str = str.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k]));
+          });
+        }
+        return str;
+      }
+
+      function applyStaticTranslations() {
+        document.documentElement.lang = currentLang;
+        document.title = t('pageTitle');
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (k) el.textContent = t(k);
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const k = el.getAttribute('data-i18n-html');
+          if (k) el.innerHTML = t(k);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const k = el.getAttribute('data-i18n-placeholder');
+          if (k) el.setAttribute('placeholder', t(k));
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+          const k = el.getAttribute('data-i18n-title');
+          if (k) el.setAttribute('title', t(k));
+        });
+
+        document.querySelectorAll('[data-lang-switch]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang-switch') === currentLang);
+        });
+      }
+
+      // --- Procedural PCM WAV Synthesizer (zero 404s, real audio + real FFT for Orb Visualizer) ---
+      const synthUrlCache = {};
+
+      function encodeMonoWavBlobUrl(samples, sampleRate) {
+        const numSamples = samples.length;
+        const dataBytes = numSamples * 2;
+        const buffer = new ArrayBuffer(44 + dataBytes);
+        const view = new DataView(buffer);
+
+        function writeStr(offset, str) {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        }
+
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + dataBytes, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, dataBytes, true);
+
+        let offset = 44;
+        for (let i = 0; i < numSamples; i++) {
+          let s = samples[i];
+          if (s > 1) s = 1;
+          else if (s < -1) s = -1;
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+          offset += 2;
+        }
+
+        const blob = new Blob([buffer], { type: 'audio/wav' });
+        return URL.createObjectURL(blob);
+      }
+
+      function getSynthAudioUrl(presetKey, durationSec) {
+        if (synthUrlCache[presetKey]) return synthUrlCache[presetKey];
+
+        const sr = 22050;
+        const len = Math.floor(sr * durationSec);
+        const out = new Float32Array(len);
+
+        const progressions = {
+          dj_duet: [[146.83, 220.0, 293.66, 349.23], [130.81, 196.0, 261.63, 329.63]],
+          dj_aura: [[174.61, 261.63, 329.63, 440.0], [164.81, 246.94, 329.63, 392.0]],
+          dj_orion: [[110.0, 164.81, 220.0, 261.63], [98.0, 146.83, 196.0, 246.94]],
+          synthwave: [
+            [110.0, 220.0, 261.63, 329.63],
+            [87.31, 174.61, 220.0, 261.63],
+            [130.81, 261.63, 329.63, 392.0],
+            [98.0, 196.0, 246.94, 293.66]
+          ],
+          ambient: [
+            [130.81, 196.0, 246.94, 293.66],
+            [110.0, 164.81, 220.0, 261.63],
+            [146.83, 220.0, 261.63, 329.63],
+            [130.81, 196.0, 261.63, 329.63]
+          ],
+          downtempo: [
+            [98.0, 146.83, 196.0, 233.08],
+            [116.54, 174.61, 233.08, 293.66],
+            [87.31, 130.81, 174.61, 220.0],
+            [110.0, 164.81, 220.0, 261.63]
+          ],
+          nujazz: [
+            [146.83, 174.61, 220.0, 261.63],
+            [196.0, 246.94, 293.66, 349.23],
+            [130.81, 164.81, 196.0, 246.94],
+            [110.0, 130.81, 164.81, 196.0]
+          ]
+        };
+
+        const chords = progressions[presetKey] || progressions.ambient;
+        const isDj = presetKey.startsWith('dj_');
+        const chordDur = durationSec / chords.length;
+        const twoPi = Math.PI * 2;
+
+        for (let i = 0; i < len; i++) {
+          const tSec = i / sr;
+          const cIdx = Math.min(chords.length - 1, Math.floor(tSec / chordDur));
+          const chord = chords[cIdx];
+          const localT = tSec - cIdx * chordDur;
+
+          let env = 1.0;
+          if (tSec < 0.6) env = tSec / 0.6;
+          else if (tSec > durationSec - 0.8) env = Math.max(0, (durationSec - tSec) / 0.8);
+
+          let sample = 0;
+          if (isDj) {
+            const cadence = 0.55 + 0.45 * Math.sin(twoPi * 1.85 * tSec) * Math.sin(twoPi * 0.42 * tSec);
+            const shimmer = Math.sin(twoPi * (chord[2] * 2) * tSec) * 0.14;
+            sample =
+              (Math.sin(twoPi * chord[0] * tSec) * 0.34 +
+                Math.sin(twoPi * chord[1] * tSec) * 0.28 +
+                Math.sin(twoPi * chord[2] * tSec) * 0.22 +
+                Math.sin(twoPi * chord[3] * tSec) * 0.16 +
+                shimmer) *
+              cadence *
+              0.21;
+          } else {
+            const beatPhase = (tSec * 2.0) % 1.0;
+            const pulse = 0.72 + 0.28 * Math.exp(-beatPhase * 5.5);
+            const arpStep = Math.floor(tSec * 4) % chord.length;
+            const arpPhase = (tSec * 4) % 1.0;
+            const arpEnv = Math.exp(-arpPhase * 6.0);
+            const chordCross = Math.min(1, localT / 0.22);
+
+            const pad =
+              Math.sin(twoPi * chord[0] * tSec) * 0.32 +
+              Math.sin(twoPi * chord[1] * tSec + 0.4) * 0.24 +
+              Math.sin(twoPi * chord[2] * tSec) * 0.20 +
+              Math.sin(twoPi * chord[3] * tSec) * 0.14;
+            const arp = Math.sin(twoPi * (chord[arpStep] * 2) * tSec) * 0.24 * arpEnv;
+            const sub = Math.sin(twoPi * (chord[0] * 0.5) * tSec) * 0.22 * pulse;
+
+            sample = (pad * pulse + arp + sub) * chordCross * 0.22;
+          }
+
+          out[i] = sample * env;
+        }
+
+        const url = encodeMonoWavBlobUrl(out, sr);
+        synthUrlCache[presetKey] = url;
+        return url;
+      }
+
+      function nowTimeStr() {
+        const d = new Date();
+        return d.toTimeString().slice(0, 8);
+      }
+
+      // --- Demo Track Catalog (12 curated tracks, zero external broken links) ---
+      const demoCatalog = [
+        {
+          filename: 'm83_midnight_city.mp3',
+          artist: 'M83',
+          title: 'Midnight City',
+          genre: 'Electronic / Dream Synth',
+          vibe: 'synthwave',
+          source: 'YouTube AI',
+          size_mb: '4.1',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('synthwave', 14)
+        },
+        {
+          filename: 'tycho_awake.mp3',
+          artist: 'Tycho',
+          title: 'Awake',
+          genre: 'Ambient / Downtempo',
+          vibe: 'chill',
+          source: 'YouTube AI',
+          size_mb: '4.4',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('ambient', 14)
+        },
+        {
+          filename: 'bonobo_kerala.mp3',
+          artist: 'Bonobo',
+          title: 'Kerala',
+          genre: 'Electronic / Downtempo',
+          vibe: 'chill',
+          source: 'YouTube AI',
+          size_mb: '3.8',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('downtempo', 14)
+        },
+        {
+          filename: 'kavinsky_nightcall.mp3',
+          artist: 'Kavinsky',
+          title: 'Nightcall',
+          genre: 'Synthwave / Outrun',
+          vibe: 'synthwave',
+          source: 'YouTube AI',
+          size_mb: '3.9',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('synthwave', 14)
+        },
+        {
+          filename: 'the_midnight_sunset.mp3',
+          artist: 'The Midnight',
+          title: 'Sunset',
+          genre: 'Synthwave / Retrowave',
+          vibe: 'synthwave',
+          source: 'YouTube AI',
+          size_mb: '4.6',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('synthwave', 14)
+        },
+        {
+          filename: 'moderat_bad_kingdom.mp3',
+          artist: 'Moderat',
+          title: 'Bad Kingdom',
+          genre: 'IDM / Electronic',
+          vibe: 'upbeat',
+          source: 'YouTube AI',
+          size_mb: '4.2',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('downtempo', 14)
+        },
+        {
+          filename: 'kiasmos_looped.mp3',
+          artist: 'Kiasmos',
+          title: 'Looped',
+          genre: 'Minimal Techno / Ambient',
+          vibe: 'upbeat',
+          source: 'YouTube AI',
+          size_mb: '5.1',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('ambient', 14)
+        },
+        {
+          filename: 'bicep_glue.mp3',
+          artist: 'Bicep',
+          title: 'Glue',
+          genre: 'Breakbeat / Electronic',
+          vibe: 'upbeat',
+          source: 'YouTube AI',
+          size_mb: '4.0',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('synthwave', 14)
+        },
+        {
+          filename: 'nils_frahm_says.mp3',
+          artist: 'Nils Frahm',
+          title: 'Says',
+          genre: 'Neoclassical / Ambient',
+          vibe: 'chill',
+          source: 'Local Cache',
+          size_mb: '6.2',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('ambient', 14)
+        },
+        {
+          filename: 'st_germain_rose_rouge.mp3',
+          artist: 'St Germain',
+          title: 'Rose Rouge',
+          genre: 'Nu-Jazz / Lounge',
+          vibe: 'jazz',
+          source: 'Local Cache',
+          size_mb: '5.4',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('nujazz', 14)
+        },
+        {
+          filename: 'royksopp_monument.mp3',
+          artist: 'Röyksopp',
+          title: 'Monument (The Inevitable End)',
+          genre: 'Electronic / Nordic Synth',
+          vibe: 'auto',
+          source: 'YouTube AI',
+          size_mb: '4.8',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('downtempo', 14)
+        },
+        {
+          filename: 'air_alone_in_kyoto.mp3',
+          artist: 'Air',
+          title: 'Alone in Kyoto',
+          genre: 'Chillout / Ambient',
+          vibe: 'chill',
+          source: 'Local Cache',
+          size_mb: '4.3',
+          youtube_url: '',
+          audio_url: getSynthAudioUrl('nujazz', 14)
+        }
+      ];
+
+      // --- Bilingual Broadcast Segment Templates ---
+      const SEGMENT_TEMPLATES = {
+        en: [
+          {
+            show_name: 'Global Broadcast · Science, Tech & Music',
+            rubric: 'GLOBAL_ANALYTICS',
+            rubric_title: '🌍 Global Analytics · AI & Orbital Tech',
+            headline: 'Next-generation photonic accelerators and orbital compute clusters',
+            trackCount: 3,
+            trackOffset: 0,
+            djDuration: 14,
+            lines: [
+              {
+                speaker: 'aura',
+                subtitle: 'Opening Briefing: Photonic Accelerators & Low-Power AI',
+                text: 'You are tuned to NeuroRadio 24/7. In this segment we look at how hybrid photonic processors cut neural network energy draw by 4x and why research labs are adopting autonomous synthesis pipelines.',
+                pause_after: 'chapter'
+              },
+              {
+                speaker: 'orion',
+                subtitle: 'Science Focus: Optical Relays & Orbital Compute',
+                text: 'At the same time, aerospace engineers are testing laser relays capable of streaming terabytes from lunar orbit. Continuous solar generation in vacuum paves the way for zero-carbon orbital compute modules.',
+                pause_after: 'topic'
+              },
+              {
+                speaker: 'aura',
+                subtitle: 'Transition to Dynamic Music Set',
+                text: 'Shifting spectrum into atmospheric mode. Tonight’s dynamic set features three curated tracks: opening with M83, flowing through Tycho’s ambient textures, and closing with Bonobo.',
+                pause_after: 'chapter'
+              }
+            ],
+            news_items: [
+              {
+                category: 'science',
+                source: 'ScienceDaily',
+                title: 'Next-gen photonic neural processors deliver a 4x leap in inference energy efficiency',
+                link: ''
+              },
+              {
+                category: 'economy',
+                source: 'BBC Global Business',
+                title: 'Clean energy infrastructure investments for AI data centers hit a quarterly record',
+                link: ''
+              },
+              {
+                category: 'science',
+                source: 'TechCrunch Global',
+                title: 'Open multimodal models reach local edge inference under 80 ms latency',
+                link: ''
+              },
+              {
+                category: 'world',
+                source: 'Deutsche Welle International',
+                title: 'International consortium launches optical relay trials for cislunar missions',
+                link: ''
+              }
+            ],
+            decisions: {
+              info_decision: 'Selected "Global Analytics" rubric (4 fresh items ingested from ScienceDaily, BBC, TechCrunch, DW)',
+              music_decision: 'AI sized an optimal 3-track set (Electronic / Dream Synth → Ambient → Downtempo)',
+              script_decision: 'Dual-core dialogue (Aura + Orion, 3 chapters) with CMUdict phonetic adaptation',
+              audio_decision: 'Neuro-Sphere synthesis (DSP Aura Crystal + Orion Deep, -14 LUFS loudness, 2.2s smooth talkover)'
+            }
+          },
+          {
+            show_name: 'Paradox Show · Late-Night Thought Wave',
+            rubric: 'ENTERTAINMENT_SHOW',
+            rubric_title: '🎭 Paradox Show · The Fermi Paradox & Silent Galaxies',
+            headline: 'Why the cosmos stays quiet and how optical civilizations might communicate',
+            trackCount: 2,
+            trackOffset: 3,
+            djDuration: 14,
+            lines: [
+              {
+                speaker: 'orion',
+                subtitle: 'The Great Silence Hypothesis',
+                text: 'Welcome to the Paradox Show. Our galaxy holds hundreds of billions of stars, yet radio telescopes still capture only cosmic background noise. One leading hypothesis suggests mature civilizations switch early to tight-beam laser links invisible from afar.',
+                pause_after: 'chapter'
+              },
+              {
+                speaker: 'aura',
+                subtitle: 'Cosmic Acoustics & Night Synth Vector',
+                text: 'If the universe were a giant late-night station, our best reply is neon synthwave. Coming up next: a two-track run from Kavinsky and The Midnight.',
+                pause_after: 'topic'
+              }
+            ],
+            news_items: [
+              {
+                category: 'science',
+                source: 'ScienceDaily',
+                title: 'Astrophysicists refine habitable-zone exoplanet catalog around red dwarfs',
+                link: ''
+              },
+              {
+                category: 'world',
+                source: 'BBC World International',
+                title: 'Next-generation radio interferometers boost technosignature search sensitivity 10x',
+                link: ''
+              }
+            ],
+            decisions: {
+              info_decision: 'Entertainment & thought-experiment block "Paradox Show" (balancing previous analytics block)',
+              music_decision: 'Compact 2-track Synthwave / Retrowave set tuned for late-night pacing',
+              script_decision: '2 expressive dialogue chapters with 1.6s structural pause',
+              audio_decision: 'DSP dual-voice synthesis + smooth crossfade into Kavinsky — Nightcall'
+            }
+          },
+          {
+            show_name: 'World Economy & Future Industry',
+            rubric: 'ECONOMY_BRIEF',
+            rubric_title: '📈 World Economy · Energy Storage & Semiconductors',
+            headline: 'Solid-state batteries and the shifting geography of chip lithography',
+            trackCount: 3,
+            trackOffset: 5,
+            djDuration: 14,
+            lines: [
+              {
+                speaker: 'aura',
+                subtitle: 'Global Markets & Industrial Supply Chains',
+                text: 'Turning to global tech markets. EV manufacturers are moving solid-state battery packs into pilot production, promising over 1,000 kilometers of range and twelve-minute fast charging.',
+                pause_after: 'chapter'
+              },
+              {
+                speaker: 'orion',
+                subtitle: 'Semiconductors & Vision Automation',
+                text: 'Meanwhile, new lithography fabs across Europe and Asia are handing real-time wafer inspection to computer vision pipelines, cutting defect rates sharply. Let’s pair this brief with a driving electronic set.',
+                pause_after: 'topic'
+              }
+            ],
+            news_items: [
+              {
+                category: 'economy',
+                source: 'BBC Global Business',
+                title: 'Pilot manufacturing lines for solid-state EV cells scale up across 2026',
+                link: ''
+              },
+              {
+                category: 'science',
+                source: 'TechCrunch Global',
+                title: 'Real-time computer vision inspection cuts semiconductor wafer defects by 28%',
+                link: ''
+              }
+            ],
+            decisions: {
+              info_decision: 'Economic & industrial briefing synthesized from active RSS feeds (BBC Business + TechCrunch)',
+              music_decision: 'High-energy 3-track electronic rotation (Moderat → Kiasmos → Bicep)',
+              script_decision: 'Tight 2-part analytical duet with terminology normalization',
+              audio_decision: 'Neuro-Sphere DSP voice mastering + peak loudness matching across tracks'
+            }
+          },
+          {
+            show_name: 'Science Digest · Frontiers of Cognition',
+            rubric: 'SCIENCE_DIGEST',
+            rubric_title: '🔬 Science Digest · Neural Interfaces & Acoustics',
+            headline: 'Non-invasive speech decoding and acoustic sleep architecture',
+            trackCount: 2,
+            trackOffset: 8,
+            djDuration: 14,
+            lines: [
+              {
+                speaker: 'aura',
+                subtitle: 'Breakthrough in Wearable Neurotech',
+                text: 'Researchers have demonstrated a high-density wearable EEG interface capable of decoding silent phoneme patterns without surgery, opening practical paths for assistive medical communication.',
+                pause_after: 'chapter'
+              },
+              {
+                speaker: 'orion',
+                subtitle: 'Neoclassical Soundscapes & Cognitive Recovery',
+                text: 'In parallel, sleep neuroscientists found that gentle polyrhythmic textures between 60 and 75 BPM measurably accelerate focus recovery. Queueing Nils Frahm and St Germain.',
+                pause_after: 'topic'
+              }
+            ],
+            news_items: [
+              {
+                category: 'science',
+                source: 'ScienceDaily',
+                title: 'Non-invasive EEG arrays reach record phoneme decoding accuracy in clinical tests',
+                link: ''
+              },
+              {
+                category: 'science',
+                source: 'Deutsche Welle International',
+                title: 'Neurophysiologists measure how ambient acoustics boost sustained cognitive focus',
+                link: ''
+              }
+            ],
+            decisions: {
+              info_decision: 'Science digest compiled from ScienceDaily and DW International feeds',
+              music_decision: 'Calm 2-track acoustic & electronic set (Neoclassical Ambient + Nu-Jazz)',
+              script_decision: 'Deep popular-science format with CMUdict phonetic verification',
+              audio_decision: 'Sphere Aura crystal spectrum + Sphere Orion warm low-end balance'
+            }
+          }
+        ],
+        ru: [
+          {
+            show_name: 'Глобальный Эфир · Наука, Технологии и Музыка',
+            rubric: 'GLOBAL_ANALYTICS',
+            rubric_title: '🌍 Глобальная Аналитика · ИИ и Космос',
+            headline: 'Новое поколение квантовых ускорителей и орбитальные дата-центры',
+            trackCount: 3,
+            trackOffset: 0,
+            djDuration: 14,
+            lines: [
+              {
+                speaker: 'aura',
+                subtitle: 'Открытие эфира: Квантовые ускорители и новая волна ИИ',
+                text: 'Вы слушаете НейроРадио 24/7. В этом выпуске мы разбираем, как гибридные фотонные чипы сокращают энергопотребление нейросетей в четыре раза и почему мировые лаборатории переходят на автономный научный синтез.',
+                pause_after: 'chapter'
+              },
+              {
+                speaker: 'orion',
+                subtitle: 'Научный фокус: Орбитальные кластеры и глубокий космос',
+                text: 'Параллельно инженеры космических программ тестируют лазерные ретрансляторы для передачи терабайтов данных с лунной орбиты. Солнечная генерация в вакууме открывает дорогу к орбитальным вычислительным модулям с нулевым углеродным следом.',
+                pause_after: 'topic'
+              },
+              {
+                speaker: 'aura',
+                subtitle: 'Переход к музыкальному сету',
+                text: 'Переключаем спектр в атмосферный режим. В динамическом сете этого блока — три трека: открываем с M83, продолжаем инструментальной электроникой Tycho и закрываем ритмом Bonobo.',
+                pause_after: 'chapter'
+              }
+            ],
+            news_items: [
+              {
+                category: 'science',
+                source: 'ScienceDaily',
+                title: 'Фотонные нейропроцессоры нового поколения показали 4-кратный рост энергоэффективности',
+                link: ''
+              },
+              {
+                category: 'economy',
+                source: 'BBC Global Business',
+                title: 'Инвестиции в инфраструктуру чистой энергетики для дата-центров достигли рекорда квартала',
+                link: ''
+              },
+              {
+                category: 'science',
+                source: 'TechCrunch Global',
+                title: 'Открытые мультимодальные модели переходят на локальное исполнение с задержкой менее 80 мс',
+                link: ''
+              },
+              {
+                category: 'world',
+                source: 'Deutsche Welle International',
+                title: 'Международный консорциум запустил испытания оптической линии связи для окололунных миссий',
+                link: ''
+              }
+            ],
+            decisions: {
+              info_decision: 'Выбрана рубрика «Глобальная Аналитика» (4 свежих источника из RSS-монитора: ScienceDaily, BBC, TechCrunch, DW)',
+              music_decision: 'ИИ рассчитал оптимальный сет из 3 треков (Electronic / Dream Synth → Ambient → Downtempo)',
+              script_decision: 'Двухъядерный диалог (Аура + Орион, 3 тематических блока), CMUdict фонетическая адаптация англицизмов',
+              audio_decision: 'Синтез Нейро-Сферы (DSP Aura Crystal + Orion Deep, нормализация -14 LUFS, мягкий Talkover 2.2 сек)'
+            }
+          },
+          {
+            show_name: 'Шоу Парадоксов · Ночная Интеллектуальная Волна',
+            rubric: 'ENTERTAINMENT_SHOW',
+            rubric_title: '🎭 Шоу Парадоксов · Парадокс Ферми и Цифровые Миры',
+            headline: 'Почему Вселенная молчит и как звучали бы сигналы древних цивилизаций',
+            trackCount: 2,
+            trackOffset: 3,
+            djDuration: 14,
+            lines: [
+              {
+                speaker: 'orion',
+                subtitle: 'Парадокс Великого Молчания',
+                text: 'Добро пожаловать в Шоу Парадоксов. В нашей галактике сотни миллиардов звёзд, но радиотелескопы по-прежнему фиксируют лишь космический шум. Одна из свежих гипотез предполагает, что развитые цивилизации переходят на направленную лазерную связь, невидимую со стороны.',
+                pause_after: 'chapter'
+              },
+              {
+                speaker: 'aura',
+                subtitle: 'Акустика космоса и музыкальный вектор',
+                text: 'А если рассматривать Вселенную как гигантскую радиостанцию, то наш лучший ответ — качественный ночной синтвейв. Впереди два неоновых трека от Kavinsky и The Midnight.',
+                pause_after: 'topic'
+              }
+            ],
+            news_items: [
+              {
+                category: 'science',
+                source: 'ScienceDaily',
+                title: 'Астрофизики уточнили каталог экзопланет в зоне обитаемости у красных карликов',
+                link: ''
+              },
+              {
+                category: 'world',
+                source: 'BBC World International',
+                title: 'Новые радиоинтерферометры увеличат чувствительность поиска техносигнатур в 10 раз',
+                link: ''
+              }
+            ],
+            decisions: {
+              info_decision: 'Развлекательно-познавательный блок «Шоу Парадоксов» (баланс после аналитического выпуска)',
+              music_decision: 'Компактный сет из 2 треков Synthwave / Retrowave для поддержания ночной атмосферы',
+              script_decision: '2 выразительных диалоговых блока с паузой между главами 1.6 сек',
+              audio_decision: 'Синтез DSP-голосов + плавный кроссфейд в Kavinsky — Nightcall'
+            }
+          },
+          {
+            show_name: 'Мировая Экономика и Индустрия Будущего',
+            rubric: 'ECONOMY_BRIEF',
+            rubric_title: '📈 Мировая Экономика · Энергетика и Микроэлектроника',
+            headline: 'Твердотельные аккумуляторы и новая география полупроводников',
+            trackCount: 3,
+            trackOffset: 5,
+            djDuration: 14,
+            lines: [
+              {
+                speaker: 'aura',
+                subtitle: 'Обзор рынков и промышленных цепочек',
+                text: 'Переходим к мировым технологическим рынкам. Производители электротранспорта выводят в серийное тестирование твердотельные батареи с запасом хода свыше тысячи километров и зарядкой за двенадцать минут.',
+                pause_after: 'chapter'
+              },
+              {
+                speaker: 'orion',
+                subtitle: 'Полупроводники и автоматизация',
+                text: 'Одновременно в Европе и Азии запускаются фабрики литографии нового поколения, где контроль качества пластин в реальном времени полностью передан системам компьютерного зрения. Закрепим выпуск энергичным электронным сетом.',
+                pause_after: 'topic'
+              }
+            ],
+            news_items: [
+              {
+                category: 'economy',
+                source: 'BBC Global Business',
+                title: 'Серийные линии твердотельных аккумуляторов выходят на опытное производство в 2026 году',
+                link: ''
+              },
+              {
+                category: 'science',
+                source: 'TechCrunch Global',
+                title: 'Системы компьютерного зрения снизили процент брака на фабриках чипов на 28%',
+                link: ''
+              }
+            ],
+            decisions: {
+              info_decision: 'Экономико-индустриальный срез по активным RSS-лентам (BBC Business + TechCrunch)',
+              music_decision: 'Энергичный сет из 3 треков (Moderat → Kiasmos → Bicep)',
+              script_decision: 'Сбалансированный дуэт из 2 плотных информационных сегментов',
+              audio_decision: 'DSP мастеринг голосов Сферы + выравнивание громкости треков'
+            }
+          },
+          {
+            show_name: 'Научный Дайджест · Границы Познания',
+            rubric: 'SCIENCE_DIGEST',
+            rubric_title: '🔬 Научный Дайджест · Нейроинтерфейсы и Бионика',
+            headline: 'Неинвазивное декодирование речи и адаптивная архитектура сна',
+            trackCount: 2,
+            trackOffset: 8,
+            djDuration: 14,
+            lines: [
+              {
+                speaker: 'aura',
+                subtitle: 'Прорыв в нейробиологии',
+                text: 'Учёные представили носимый нейроинтерфейс высокого разрешения, способный распознавать внутреннюю речь без хирургического вмешательства. Технология открывает новые возможности для реабилитационной медицины.',
+                pause_after: 'chapter'
+              },
+              {
+                speaker: 'orion',
+                subtitle: 'Неоклассика и перезагрузка',
+                text: 'А исследователи сна подтвердили, что мягкие полиритмические композиции в диапазоне 60–75 ударов в минуту ускоряют восстановление когнитивного фокуса. Включаем Nils Frahm и St Germain.',
+                pause_after: 'topic'
+              }
+            ],
+            news_items: [
+              {
+                category: 'science',
+                source: 'ScienceDaily',
+                title: 'Неинвазивные датчики ЭЭГ достигли рекордной точности распознавания фонем',
+                link: ''
+              },
+              {
+                category: 'science',
+                source: 'Deutsche Welle International',
+                title: 'Нейрофизиологи изучили влияние эмбиент-акустики на концентрацию и отдых',
+                link: ''
+              }
+            ],
+            decisions: {
+              info_decision: 'Научный дайджест по материалам ScienceDaily и DW International',
+              music_decision: 'Спокойный сет из 2 треков (Neoclassical Ambient + Nu-Jazz)',
+              script_decision: 'Глубокий научно-популярный формат, адаптация терминов 100% RU',
+              audio_decision: 'Кристальный спектр Сферы Аура + глубокий тембр Сферы Орион'
+            }
+          }
+        ]
+      };
+
+      // --- State ---
+      const demoState = {
+        segmentCounter: 100,
+        poolCursor: 0,
+        settings: {
+          station_vibe: 'auto',
+          custom_vibe_query: '',
+          host_mode: 'duet',
+          program_focus: 'balanced',
+          custom_program_query: '',
+          segment_depth: 'dynamic',
+          talk_only_mode: false,
+          music_only_mode: false,
+          rss_feeds: [
+            {
+              id: 'bbc_business_global',
+              name_en: 'BBC Global Business: World Economy & Markets',
+              name_ru: 'BBC Global Business: Мировая Экономика и Рынки',
+              name: '',
+              category: 'economy',
+              lang: 'en',
+              url: 'https://feeds.bbci.co.uk/news/business/rss.xml',
+              enabled: true
+            },
+            {
+              id: 'dw_world_global',
+              name_en: 'Deutsche Welle International: Global Panorama',
+              name_ru: 'Deutsche Welle International: Глобальная панорама',
+              name: '',
+              category: 'world',
+              lang: 'en',
+              url: 'https://rss.dw.com/xml/rss-en-world',
+              enabled: true
+            },
+            {
+              id: 'bbc_world_global',
+              name_en: 'BBC World International: Planetary Briefing',
+              name_ru: 'BBC World International: События планеты',
+              name: '',
+              category: 'world',
+              lang: 'en',
+              url: 'https://feeds.bbci.co.uk/news/world/rss.xml',
+              enabled: true
+            },
+            {
+              id: 'sciencedaily_global',
+              name_en: 'ScienceDaily: World Science, Space & Neuroscience',
+              name_ru: 'ScienceDaily: Мировая Наука, Космос и Нейробиология',
+              name: '',
+              category: 'science',
+              lang: 'en',
+              url: 'https://www.sciencedaily.com/rss/all.xml',
+              enabled: true
+            },
+            {
+              id: 'techcrunch_global',
+              name_en: 'TechCrunch Global: Artificial Intelligence & Tech',
+              name_ru: 'TechCrunch Global: Искусственный интеллект и Технологии',
+              name: '',
+              category: 'science',
+              lang: 'en',
+              url: 'https://techcrunch.com/feed/',
+              enabled: true
+            }
+          ]
+        },
+        custom_requests: [],
+        history: [],
+        pipeline: {
+          stage: 'IDLE_READY',
+          step: 5,
+          label: '',
+          detail: '',
+          updated_at: nowTimeStr()
+        },
+        now_playing: null,
+        up_next: []
+      };
+
+      function syncRssFeedNames() {
+        demoState.settings.rss_feeds.forEach((f) => {
+          if (f.name_en && f.name_ru) {
+            f.name = currentLang === 'ru' ? f.name_ru : f.name_en;
+          }
+        });
+      }
+
+      function syncIdlePipelineText() {
+        if (demoState.pipeline.stage === 'IDLE_READY') {
+          demoState.pipeline.label = t('pipeIdleLabel');
+          demoState.pipeline.detail = t('pipeIdleDetail', { count: demoState.up_next.length || 2 });
+        }
+      }
+
+      function pickTracksForVibe(count, offset) {
+        if (demoState.settings.talk_only_mode || count <= 0) return [];
+        const vibe = demoState.settings.station_vibe || 'auto';
+        let pool = demoCatalog.slice();
+        if (vibe !== 'auto' && vibe !== 'custom') {
+          const matched = pool.filter((tr) => tr.vibe === vibe);
+          const others = pool.filter((tr) => tr.vibe !== vibe);
+          pool = matched.concat(others);
+        }
+        const picked = [];
+        for (let i = 0; i < Math.min(count, pool.length); i++) {
+          picked.push(Object.assign({}, pool[(offset + i) % pool.length]));
+        }
+        return picked;
+      }
+
+      function adaptLinesToHost(lines) {
+        const mode = demoState.settings.host_mode || 'duet';
+        if (mode === 'aura') {
+          return lines.map((l) => Object.assign({}, l, { speaker: 'aura' }));
+        }
+        if (mode === 'orion') {
+          return lines.map((l) => Object.assign({}, l, { speaker: 'orion' }));
+        }
+        return lines.map((l) => Object.assign({}, l));
+      }
+
+      function getTemplatesForLang() {
+        return SEGMENT_TEMPLATES[currentLang] || SEGMENT_TEMPLATES.en;
+      }
+
+      function buildLocalizedSegmentContent(tplIdx, customPrompt, musicOnly, playlist) {
+        const talkOnly = Boolean(demoState.settings.talk_only_mode);
+        const hostMode = demoState.settings.host_mode || 'duet';
+        const isRu = currentLang === 'ru';
+
+        if (musicOnly) {
+          return {
+            show_name: isRu ? '🎵 Нон-стоп Музыкальный Поток (Только музыка)' : '🎵 Non-Stop Music Stream (Music Only)',
+            rubric: 'MUSIC_ONLY',
+            rubric_title: isRu ? '🎵 Только музыка (Без программ и ведущего)' : '🎵 Music Only (No Talk Segments)',
+            headline: isRu
+              ? `Непрерывный музыкальный сет (${playlist.length} треков)`
+              : `Continuous music set (${playlist.length} tracks)`,
+            news_items: [],
+            engine: 'AI Non-Stop Music Stream',
+            lines: [],
+            decisions: {
+              info_decision: isRu
+                ? 'Активен режим «Только музыка (без программ)» — голосовые выпуски отключены'
+                : 'Music Only mode active — AI voice segments are muted',
+              music_decision: isRu
+                ? `Непрерывный музыкальный сет (${playlist.length} треков, вектор: ${demoState.settings.station_vibe})`
+                : `Continuous music set (${playlist.length} tracks, vector: ${demoState.settings.station_vibe})`,
+              script_decision: isRu
+                ? 'Без голосового сценария (Non-Stop Music Stream)'
+                : 'No voice script (Non-Stop Music Stream)',
+              audio_decision: isRu
+                ? `Прямой синтетический аудио-поток из ${playlist.length} треков подряд`
+                : `Direct synthesized audio stream of ${playlist.length} back-to-back tracks`
+            }
+          };
+        }
+
+        if (customPrompt) {
+          const customLines = adaptLinesToHost(
+            isRu
+              ? [
+                  {
+                    speaker: 'aura',
+                    subtitle: `Спецвыпуск по запросу слушателя: «${customPrompt}»`,
+                    text: `Нейро-Ядро приняло прямой запрос из студии: «${customPrompt}». Мы проанализировали контекст темы, сопоставили ключевые научные и культурные факты и подготовили специальный внеочередной разбор.`,
+                    pause_after: 'chapter'
+                  },
+                  {
+                    speaker: 'orion',
+                    subtitle: 'Аналитический взгляд Нейро-Сферы',
+                    text: `Главная особенность темы «${customPrompt}» — её стремительное влияние на технологии и повседневную картину мира. В ближайшие годы именно на стыке алгоритмов и человеческого воображения здесь появятся самые неожиданные прорывы.`,
+                    pause_after: 'topic'
+                  }
+                ]
+              : [
+                  {
+                    speaker: 'aura',
+                    subtitle: `Listener Priority Special: "${customPrompt}"`,
+                    text: `Neuro-Core received a direct studio request: "${customPrompt}". We analyzed the topic context, cross-checked key technical and cultural facts, and compiled an immediate special edition.`,
+                    pause_after: 'chapter'
+                  },
+                  {
+                    speaker: 'orion',
+                    subtitle: 'Neuro-Sphere Analytical Take',
+                    text: `What makes "${customPrompt}" stand out is how rapidly it reshapes both engineering workflows and everyday perspective. Over the coming years, the biggest breakthroughs will happen right at the intersection of algorithms and human creativity.`,
+                    pause_after: 'topic'
+                  }
+                ]
+          );
+          return {
+            show_name: isRu ? '⚡ Спецвыпуск по запросу слушателя' : '⚡ Listener Request Special',
+            rubric: 'CUSTOM_REQUEST',
+            rubric_title: isRu ? `⚡ Спецвыпуск: ${customPrompt}` : `⚡ Priority Special: ${customPrompt}`,
+            headline: customPrompt,
+            news_items: [
+              {
+                category: 'science',
+                source: 'NeuroRadio AI Core',
+                title: isRu
+                  ? `Интерактивный запрос слушателя: «${customPrompt}»`
+                  : `Interactive listener request: "${customPrompt}"`,
+                link: ''
+              }
+            ],
+            engine: 'AI Neural Core v3.0 · Priority Request',
+            lines: customLines,
+            decisions: {
+              info_decision: isRu
+                ? `Приоритетный спецвыпуск по прямому запросу: «${customPrompt}»`
+                : `Priority special compiled from direct listener request: "${customPrompt}"`,
+              music_decision: talkOnly
+                ? (isRu ? 'Режим «Без музыки»: 0 треков, сразу следом следующая программа' : 'Talk Only mode: 0 tracks, continuing directly to the next show')
+                : (isRu ? `Динамический сет (${playlist.length} трека под настроение спецвыпуска)` : `Dynamic set (${playlist.length} tracks matched to special tone)`),
+              script_decision: isRu
+                ? `Сгенерирован диалог (${hostMode.toUpperCase()}) + фонетическая нормализация 100% RU`
+                : `Generated dialogue (${hostMode.toUpperCase()}) + CMUdict phonetic normalization`,
+              audio_decision: isRu
+                ? 'Мгновенный DSP-синтез Нейро-Сферы в браузере'
+                : 'Real-time Neuro-Sphere DSP synthesis in browser'
+            }
+          };
+        }
+
+        const templates = getTemplatesForLang();
+        const tpl = templates[tplIdx % templates.length];
+        const focus = demoState.settings.program_focus || 'balanced';
+        const focusNote =
+          demoState.settings.custom_program_query && (focus === 'custom' || focus === 'custom_news')
+            ? (isRu ? ` · Тема: «${demoState.settings.custom_program_query}»` : ` · Topic: "${demoState.settings.custom_program_query}"`)
+            : '';
+
+        return {
+          show_name: tpl.show_name,
+          rubric: tpl.rubric,
+          rubric_title: tpl.rubric_title + focusNote,
+          headline: tpl.headline,
+          news_items: tpl.news_items.slice(),
+          engine: 'AI Neural Core v3.0 · CMUdict + DSP',
+          lines: adaptLinesToHost(tpl.lines),
+          decisions: Object.assign({}, tpl.decisions, {
+            music_decision: talkOnly
+              ? (isRu ? 'Режим «Без музыки»: 0 треков, программы идут непрерывным потоком' : 'Talk Only mode: 0 tracks, talk segments run back-to-back')
+              : `${tpl.decisions.music_decision} (${isRu ? 'вектор' : 'vector'}: ${demoState.settings.station_vibe})`
+          })
+        };
+      }
+
+      function buildSegmentFromTemplateIdx(tplIdx, customPrompt) {
+        demoState.segmentCounter += 1;
+        const segId = 'demo_' + demoState.segmentCounter;
+        const musicOnly = Boolean(demoState.settings.music_only_mode && !customPrompt);
+        const talkOnly = Boolean(demoState.settings.talk_only_mode);
+        const hostMode = demoState.settings.host_mode || 'duet';
+        const djPreset = hostMode === 'aura' ? 'dj_aura' : hostMode === 'orion' ? 'dj_orion' : 'dj_duet';
+
+        const templates = getTemplatesForLang();
+        const tpl = templates[tplIdx % templates.length];
+
+        let playlist = [];
+        if (musicOnly) {
+          playlist = pickTracksForVibe(8, demoState.segmentCounter);
+        } else if (customPrompt) {
+          playlist = talkOnly ? [] : pickTracksForVibe(2, demoState.segmentCounter);
+        } else {
+          const focus = demoState.settings.program_focus || 'balanced';
+          const trackCount = talkOnly ? 0 : focus === 'music_max' ? 6 : tpl.trackCount;
+          playlist = pickTracksForVibe(trackCount, tpl.trackOffset);
+        }
+
+        const localized = buildLocalizedSegmentContent(tplIdx, customPrompt, musicOnly, playlist);
+
+        return Object.assign(
+          {
+            id: segId,
+            _tplIdx: tplIdx,
+            _customPrompt: customPrompt || null,
+            created_at: nowTimeStr(),
+            music_only: musicOnly,
+            dj_audio_url: musicOnly ? '' : getSynthAudioUrl(djPreset, tpl.djDuration || 14),
+            dj_filename: musicOnly ? '' : `${segId}.wav`,
+            dj_duration: musicOnly ? 0 : (tpl.djDuration || 14),
+            playlist: playlist,
+            playlist_size: playlist.length,
+            track: playlist[0] || {},
+            track_audio_url: playlist[0] ? playlist[0].audio_url : ''
+          },
+          localized
+        );
+      }
+
+      function relocalizeSegmentInPlace(seg) {
+        if (!seg) return;
+        const localized = buildLocalizedSegmentContent(
+          seg._tplIdx || 0,
+          seg._customPrompt || null,
+          Boolean(seg.music_only),
+          seg.playlist || []
+        );
+        Object.assign(seg, localized);
+      }
+
+      function nextTemplateIdx() {
+        const idx = demoState.poolCursor % SEGMENT_TEMPLATES.en.length;
+        demoState.poolCursor += 1;
+        return idx;
+      }
+
+      function ensureQueueFilled() {
+        if (!demoState.now_playing) {
+          demoState.now_playing = buildSegmentFromTemplateIdx(nextTemplateIdx(), null);
+        }
+        while (demoState.up_next.length < 2) {
+          demoState.up_next.push(buildSegmentFromTemplateIdx(nextTemplateIdx(), null));
+        }
+        syncIdlePipelineText();
+      }
+
+      let pipelineTimers = [];
+      function triggerPipelineAnimation(reasonText) {
+        pipelineTimers.forEach((id) => clearTimeout(id));
+        pipelineTimers = [];
+        const stages = [
+          { step: 1, stage: 'HARVESTING_INFO', label: t('pipeStep1Label'), detail: reasonText },
+          { step: 2, stage: 'SELECTING_MUSIC', label: t('pipeStep2Label'), detail: t('pipeStep2Detail') },
+          { step: 3, stage: 'WRITING_SCRIPT', label: t('pipeStep3Label'), detail: t('pipeStep3Detail') },
+          { step: 4, stage: 'SYNTHESIZING', label: t('pipeStep4Label'), detail: t('pipeStep4Detail') },
+          { step: 5, stage: 'IDLE_READY', label: t('pipeIdleLabel'), detail: t('pipeIdleDetail', { count: demoState.up_next.length }) }
+        ];
+        stages.forEach((st, idx) => {
+          const id = setTimeout(() => {
+            demoState.pipeline = Object.assign({}, st, { updated_at: nowTimeStr() });
+          }, idx * 380);
+          pipelineTimers.push(id);
+        });
+      }
+
+      function getStatusSnapshot() {
+        syncRssFeedNames();
+        ensureQueueFilled();
+        demoState.pipeline.updated_at = nowTimeStr();
+        return {
+          now_playing: demoState.now_playing,
+          up_next: demoState.up_next,
+          pipeline: demoState.pipeline,
+          history: demoState.history.slice(0, 6),
+          custom_requests_pending: demoState.custom_requests.slice(),
+          settings: Object.assign({}, demoState.settings, {
+            rss_feeds: demoState.settings.rss_feeds.slice()
+          }),
+          catalog: demoCatalog.slice(),
+          is_downloading_music: false,
+          last_yt_query: ''
+        };
+      }
+
+      function renderPendingBanner() {
+        const box = document.getElementById('pendingRequestsBox');
+        if (!box) return;
+        if (demoState.custom_requests.length === 0) {
+          box.textContent = '';
+          return;
+        }
+        const latest = demoState.custom_requests[demoState.custom_requests.length - 1];
+        box.textContent = t('pendingBanner', { prompt: latest.prompt });
+      }
+
+      function jsonResponse(data, status = 200) {
+        return Promise.resolve(
+          new Response(JSON.stringify(data), {
+            status,
+            headers: { 'Content-Type': 'application/json; charset=utf-8' }
+          })
+        );
+      }
+
+      function parseBody(init) {
+        if (!init || !init.body) return {};
+        if (typeof init.body === 'string') {
+          try { return JSON.parse(init.body); } catch (_) { return {}; }
+        }
+        return {};
+      }
+
+      function createYoutubeDemoTrack(query) {
+        const clean = String(query || '').trim();
+        const curated = {
+          royksopp: { artist: 'Röyksopp', title: 'What Else Is There?', genre: 'Electronic / Nordic Synth', preset: 'synthwave' },
+          'röyksopp': { artist: 'Röyksopp', title: 'What Else Is There?', genre: 'Electronic / Nordic Synth', preset: 'synthwave' },
+          'depeche mode': { artist: 'Depeche Mode', title: 'Enjoy The Silence', genre: 'Synthpop / Electronic', preset: 'synthwave' },
+          bonobo: { artist: 'Bonobo', title: 'Cirrus', genre: 'Downtempo / Organic Electronic', preset: 'downtempo' },
+          'кино': { artist: 'Kino', title: 'Calm Night (Ambient Edit)', genre: 'Post-Punk / Wave', preset: 'ambient' },
+          'daft punk': { artist: 'Daft Punk', title: 'Veridis Quo', genre: 'French House / Synth', preset: 'synthwave' },
+          'tame impala': { artist: 'Tame Impala', title: 'Let It Happen', genre: 'Psychedelic Synth / Indie', preset: 'downtempo' },
+          gorillaz: { artist: 'Gorillaz', title: 'On Melancholy Hill', genre: 'Indie Electronic', preset: 'ambient' }
+        };
+
+        const low = clean.toLowerCase();
+        let artist = clean;
+        let title = 'Live Session (Demo Synth)';
+        let genre = 'Electronic / YouTube Discovery';
+        let preset = 'synthwave';
+
+        const hit = Object.keys(curated).find((k) => low.includes(k));
+        if (hit) {
+          artist = curated[hit].artist;
+          title = curated[hit].title;
+          genre = curated[hit].genre;
+          preset = curated[hit].preset;
+        } else if (clean.includes('—') || clean.includes('-')) {
+          const parts = clean.split(/[—-]/);
+          artist = parts[0].trim() || clean;
+          title = parts.slice(1).join(' - ').trim() || 'Original Mix';
+        }
+
+        const slug = `${artist}_${title}`.toLowerCase().replace(/[^a-zа-яё0-9]+/gi, '_').slice(0, 40);
+        return {
+          filename: `yt_${slug}_${Date.now().toString().slice(-4)}.mp3`,
+          artist,
+          title,
+          genre,
+          vibe: demoState.settings.station_vibe || 'auto',
+          source: 'YouTube AI',
+          size_mb: (3.6 + (clean.length % 18) * 0.1).toFixed(1),
+          youtube_url: '',
+          audio_url: getSynthAudioUrl(preset, 14)
+        };
+      }
+
+      // Expose i18n bridge for the main studio script
+      function setLanguage(lang, updateUrl) {
+        currentLang = lang === 'ru' ? 'ru' : 'en';
+        applyStaticTranslations();
+        syncRssFeedNames();
+        relocalizeSegmentInPlace(demoState.now_playing);
+        demoState.up_next.forEach(relocalizeSegmentInPlace);
+        syncIdlePipelineText();
+        renderPendingBanner();
+
+        if (updateUrl) {
+          try {
+            const u = new URL(window.location.href);
+            u.searchParams.set('lang', currentLang);
+            window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+          } catch (_) {}
+        }
+
+        window.dispatchEvent(new CustomEvent('nr:langchange', { detail: { lang: currentLang } }));
+      }
+
+      window.NR_I18N = {
+        getLang: () => currentLang,
+        setLang: setLanguage,
+        t,
+        applyStaticTranslations,
+        getDemoState: () => demoState
+      };
+
+      // Initialize initial broadcast state before first poll
+      syncRssFeedNames();
+      ensureQueueFilled();
+
+      // Intercept all /api/* fetch requests
+      const nativeFetch = window.fetch.bind(window);
+      window.fetch = async function (input, init) {
+        const rawUrl = typeof input === 'string' ? input : (input && input.url) || '';
+        let pathname = rawUrl;
+        try {
+          pathname = new URL(rawUrl, window.location.origin).pathname;
+        } catch (_) {}
+
+        const apiIdx = pathname.indexOf('/api/');
+        if (apiIdx === -1) {
+          return nativeFetch(input, init);
+        }
+
+        const route = pathname.slice(apiIdx);
+        const method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
+
+        if (route === '/api/status' && method === 'GET') {
+          return jsonResponse(getStatusSnapshot());
+        }
+
+        if (route === '/api/next' && method === 'POST') {
+          ensureQueueFilled();
+          if (demoState.now_playing) {
+            demoState.history.unshift(demoState.now_playing);
+          }
+          demoState.now_playing = demoState.up_next.shift();
+          if (demoState.now_playing && demoState.now_playing.rubric === 'CUSTOM_REQUEST') {
+            demoState.custom_requests.shift();
+            renderPendingBanner();
+          }
+          ensureQueueFilled();
+          triggerPipelineAnimation(t('pipeReasonNext'));
+          return jsonResponse(getStatusSnapshot());
+        }
+
+        if (route === '/api/request' && method === 'POST') {
+          const body = parseBody(init);
+          const prompt = String(body.prompt || '').trim();
+          if (prompt) {
+            demoState.custom_requests.push({ prompt, yt_query: body.yt_query || null });
+            const customSeg = buildSegmentFromTemplateIdx(0, prompt);
+            demoState.up_next.unshift(customSeg);
+            if (demoState.up_next.length > 3) demoState.up_next.pop();
+            triggerPipelineAnimation(t('pipeReasonCustom', { prompt }));
+            renderPendingBanner();
+          }
+          return jsonResponse({ ok: true, pending: demoState.custom_requests });
+        }
+
+        if (route === '/api/youtube/search' && method === 'POST') {
+          const body = parseBody(init);
+          const query = String(body.query || '').trim();
+          if (!query) return jsonResponse({ ok: false, error: 'Empty query' }, 400);
+          await new Promise((r) => setTimeout(r, 220));
+          const track = createYoutubeDemoTrack(query);
+          demoCatalog.unshift(track);
+          return jsonResponse({ ok: true, track });
+        }
+
+        if (route === '/api/settings' && method === 'POST') {
+          const body = parseBody(init);
+          const s = demoState.settings;
+          if (body.station_vibe) s.station_vibe = body.station_vibe;
+          if (body.custom_vibe_query !== undefined) s.custom_vibe_query = String(body.custom_vibe_query || '').trim();
+          if (body.host_mode) s.host_mode = body.host_mode;
+          if (body.program_focus) s.program_focus = body.program_focus;
+          if (body.custom_program_query !== undefined) s.custom_program_query = String(body.custom_program_query || '').trim();
+          if (body.segment_depth) s.segment_depth = body.segment_depth;
+          if (body.talk_only_mode !== undefined) {
+            s.talk_only_mode = Boolean(body.talk_only_mode);
+            if (s.talk_only_mode) s.music_only_mode = false;
+          }
+          if (body.music_only_mode !== undefined) {
+            s.music_only_mode = Boolean(body.music_only_mode);
+            if (s.music_only_mode) s.talk_only_mode = false;
+          }
+
+          demoState.up_next = [
+            buildSegmentFromTemplateIdx(nextTemplateIdx(), null),
+            buildSegmentFromTemplateIdx(nextTemplateIdx(), null)
+          ];
+          triggerPipelineAnimation(t('pipeReasonSettings'));
+          return jsonResponse({ ok: true, settings: Object.assign({}, s) });
+        }
+
+        if (route === '/api/rss/toggle' && method === 'POST') {
+          const body = parseBody(init);
+          demoState.settings.rss_feeds.forEach((f) => {
+            if (f.id === body.id) f.enabled = !f.enabled;
+          });
+          syncRssFeedNames();
+          return jsonResponse({ ok: true, rss_feeds: demoState.settings.rss_feeds });
+        }
+
+        if (route === '/api/rss/add' && method === 'POST') {
+          const body = parseBody(init);
+          const name = String(body.name || '').trim();
+          const url = String(body.url || '').trim();
+          if (!name || !url) return jsonResponse({ ok: false, error: 'Name and URL required' }, 400);
+          demoState.settings.rss_feeds.push({
+            id: 'custom_' + Date.now().toString(36),
+            name,
+            url,
+            category: body.category || 'world',
+            lang: currentLang,
+            enabled: true
+          });
+          return jsonResponse({ ok: true, rss_feeds: demoState.settings.rss_feeds });
+        }
+
+        if (route === '/api/music/delete' && method === 'POST') {
+          const body = parseBody(init);
+          const fn = String(body.filename || '').trim();
+          const idx = demoCatalog.findIndex((tr) => tr.filename === fn);
+          if (idx !== -1) demoCatalog.splice(idx, 1);
+          return jsonResponse({ ok: true, catalog: demoCatalog.slice() });
+        }
+
+        if (route === '/api/music/upload' && method === 'POST') {
+          const file = init && init.body instanceof FormData ? init.body.get('file') : null;
+          if (!file) return jsonResponse({ ok: false, error: 'No file' }, 400);
+          const safeName = String(file.name || 'custom_track.mp3');
+          const baseTitle = safeName.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+          const objectUrl = URL.createObjectURL(file);
+          demoCatalog.unshift({
+            filename: safeName,
+            artist: t('localTrackArtist'),
+            title: baseTitle || t('localTrackTitle'),
+            genre: 'User Upload',
+            vibe: 'auto',
+            source: 'Local Upload',
+            size_mb: Math.max(0.1, file.size / (1024 * 1024)).toFixed(1),
+            youtube_url: '',
+            audio_url: objectUrl
+          });
+          return jsonResponse({ ok: true, filename: safeName });
+        }
+
+        return jsonResponse({ ok: false, error: 'Unknown demo endpoint' }, 404);
+      };
+
+      // Wire EN | RU toggle buttons and apply initial language immediately
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[data-lang-switch]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setLanguage(btn.getAttribute('data-lang-switch'), true);
+          });
+        });
+        applyStaticTranslations();
+      });
+
+      function applyLivePreviewVisuals() {
+        const btn = document.getElementById('playBtn');
+        const badge = document.getElementById('onAirBadge');
+        const badgeText = document.getElementById('onAirText');
+        const djCard = document.getElementById('phaseDjCard');
+        const djBar = document.getElementById('djProgressBar');
+        const djTime = document.getElementById('djTimeLabel');
+        const orbTitle = document.getElementById('orbStateTitle');
+        if (btn) {
+          btn.innerHTML = t('btnPause');
+          btn.classList.add('playing');
+        }
+        if (badge) badge.classList.add('live');
+        if (badgeText) badgeText.textContent = t('onAirLive');
+        if (djCard) djCard.classList.add('active-dj');
+        if (djBar) djBar.style.width = '42%';
+        if (djTime) djTime.textContent = '0:06 / 0:14';
+        if (orbTitle && demoState.now_playing) {
+          orbTitle.textContent = t('orbOnAir', { rubric: demoState.now_playing.rubric_title.toUpperCase() });
+          orbTitle.style.color = '#00f0ff';
+        }
+      }
+
+      window._applyLivePreviewVisuals = applyLivePreviewVisuals;
+
+      // Support query params (?view=live | ?view=music | ?view=cache | ?view=talk) for clean screenshots
+      window.addEventListener('load', () => {
+        const params = new URLSearchParams(window.location.search);
+        const view = (params.get('view') || params.get('demo') || params.get('modal') || params.get('mode') || '').toLowerCase();
+        if (!view) return;
+
+        setTimeout(() => {
+          if (view === 'cache') {
+            if (typeof window.openCacheModal === 'function') window.openCacheModal();
+          } else if (view === 'live') {
+            window._demoPreviewMode = 'live';
+            applyLivePreviewVisuals();
+          } else if (view === 'music') {
+            window._demoPreviewMode = 'music';
+            const btn = document.getElementById('playBtn');
+            const badge = document.getElementById('onAirBadge');
+            const badgeText = document.getElementById('onAirText');
+            if (btn) {
+              btn.innerHTML = t('btnPause');
+              btn.classList.add('playing');
+            }
+            if (badge) badge.classList.add('live');
+            if (badgeText) badgeText.textContent = t('onAirLive');
+            if (typeof window.playTrackAtIndex === 'function') {
+              window.playTrackAtIndex(0);
+              const mBar = document.getElementById('musicProgressBar');
+              const mTime = document.getElementById('musicTimeLabel');
+              if (mBar) mBar.style.width = '36%';
+              if (mTime) mTime.textContent = '0:05 / 0:14';
+            }
+          } else if (view === 'talk') {
+            const chk = document.getElementById('talkOnlyCheck');
+            if (chk) {
+              chk.checked = true;
+              if (typeof window.toggleTalkOnlyMode === 'function') window.toggleTalkOnlyMode(true);
+            }
+          }
+        }, 250);
+      });
+    })();
+  </script>
+
+  <script>
+    function nrT(key, vars) {
+      return window.NR_I18N ? window.NR_I18N.t(key, vars) : key;
+    }
+
+    function nrLang() {
+      return window.NR_I18N ? window.NR_I18N.getLang() : 'en';
+    }
+
+    let isBroadcasting = false;
+    let currentSegmentId = null;
+    let activePhase = 'idle'; // 'dj' | 'music' | 'idle'
+    let currentPlaylist = [];
+    let currentPlaylistIndex = 0;
+    let cachedCatalog = [];
+    let talkoverTriggered = false;
+    let masterVolume = 0.95;
+    let musicRatio = 0.52;
+    let advancingLock = false;
+
+    let audioCtx = null;
+    let analyser = null;
+    let djGainNode = null;
+    let musicGainNode = null;
+    let orbPhase = 0;
+
+    const djAudio = document.getElementById('djAudio');
+    const musicAudio = document.getElementById('musicAudio');
+
+    function showToast(msg) {
+      const toastEl = document.getElementById('toast');
+      toastEl.textContent = msg;
+      toastEl.style.display = 'block';
+      setTimeout(() => { toastEl.style.display = 'none'; }, 3800);
+    }
+
+    function formatTime(sec) {
+      if (!sec || isNaN(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function syncPlaybackStatusLabels() {
+      const btn = document.getElementById('playBtn');
+      const badge = document.getElementById('onAirBadge');
+      const badgeText = document.getElementById('onAirText');
+      if (isBroadcasting) {
+        if (btn) btn.innerHTML = nrT('btnPause');
+        if (badgeText) badgeText.textContent = nrT('onAirLive');
+      } else if (window._demoPreviewMode === 'live' && typeof window._applyLivePreviewVisuals === 'function') {
+        window._applyLivePreviewVisuals();
+      } else if (window._demoPreviewMode === 'music') {
+        if (btn) btn.innerHTML = nrT('btnPause');
+        if (badgeText) badgeText.textContent = nrT('onAirLive');
+      } else if (badge && !badge.classList.contains('live') && activePhase !== 'idle') {
+        if (btn) btn.innerHTML = nrT('btnResume');
+        if (badgeText) badgeText.textContent = nrT('onAirPaused');
+      } else {
+        if (btn) btn.innerHTML = nrT('btnStart');
+        if (badgeText) badgeText.textContent = nrT('onAirStandby');
+      }
+    }
+
+    function initAudioGraph() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+
+      const djSource = audioCtx.createMediaElementSource(djAudio);
+      const musicSource = audioCtx.createMediaElementSource(musicAudio);
+
+      djGainNode = audioCtx.createGain();
+      musicGainNode = audioCtx.createGain();
+      djGainNode.gain.value = 1.35;
+      musicGainNode.gain.value = 1.0;
+
+      djSource.connect(djGainNode);
+      musicSource.connect(musicGainNode);
+      djGainNode.connect(analyser);
+      musicGainNode.connect(analyser);
+      analyser.connect(audioCtx.destination);
+    }
+
+    function startOrbVisualizer() {
+      const canvas = document.getElementById('orbCanvas');
+      const ctx = canvas.getContext('2d');
+      const bufferLength = 64;
+      const dataArray = new Uint8Array(bufferLength);
+
+      function renderOrb() {
+        requestAnimationFrame(renderOrb);
+        orbPhase += 0.035;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let avgEnergy = 8;
+        if (analyser && isBroadcasting) {
+          analyser.getByteFrequencyData(dataArray);
+          let sum = 0;
+          for (let i = 0; i < bufferLength; i++) sum += dataArray[i];
+          avgEnergy = sum / bufferLength;
+        }
+
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const baseRadius = 62 + (avgEnergy / 255) * 34;
+
+        const isDjVisual = activePhase === 'dj' || window._demoPreviewMode === 'live';
+        const primaryColor = isDjVisual ? '0, 240, 255' : '139, 92, 246';
+        const secondaryColor = isDjVisual ? '16, 185, 129' : '0, 240, 255';
+
+        const outerGrad = ctx.createRadialGradient(cx, cy, baseRadius * 0.2, cx, cy, baseRadius * 1.75);
+        outerGrad.addColorStop(0, `rgba(${primaryColor}, 0.55)`);
+        outerGrad.addColorStop(0.55, `rgba(${secondaryColor}, 0.18)`);
+        outerGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = outerGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseRadius * 1.75, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let layer = 0; layer < 2; layer++) {
+          ctx.beginPath();
+          const points = 64;
+          for (let i = 0; i <= points; i++) {
+            const angle = (i / points) * Math.PI * 2;
+            const freqVal = analyser && isBroadcasting ? dataArray[i % 32] : 10;
+            const waveOffset =
+              Math.sin(angle * 5 + orbPhase * (layer === 0 ? 1.4 : -1.1)) * (4 + (freqVal / 255) * 18) +
+              Math.cos(angle * 3 - orbPhase) * (3 + (avgEnergy / 255) * 10);
+            const r = baseRadius * (layer === 0 ? 1.0 : 0.82) + waveOffset;
+            const x = cx + Math.cos(angle) * r;
+            const y = cy + Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+
+          const coreGrad = ctx.createRadialGradient(cx - 14, cy - 14, 8, cx, cy, baseRadius * 1.15);
+          if (layer === 0) {
+            coreGrad.addColorStop(0, '#ffffff');
+            coreGrad.addColorStop(0.35, `rgba(${primaryColor}, 0.85)`);
+            coreGrad.addColorStop(1, `rgba(${secondaryColor}, 0.25)`);
+            ctx.fillStyle = coreGrad;
+            ctx.fill();
+          }
+          ctx.strokeStyle = layer === 0 ? 'rgba(255, 255, 255, 0.75)' : `rgba(${primaryColor}, 0.6)`;
+          ctx.lineWidth = layer === 0 ? 2.2 : 1.4;
+          ctx.stroke();
+        }
+      }
+      renderOrb();
+    }
+    startOrbVisualizer();
+
+    function updateMasterVolume(val) {
+      masterVolume = parseFloat(val);
+      djAudio.volume = masterVolume;
+      if (!talkoverTriggered || activePhase === 'music') {
+        musicAudio.volume = Math.min(1.0, masterVolume * musicRatio);
+      }
+    }
+
+    function updateMusicRatio(val) {
+      musicRatio = parseFloat(val);
+      if (!talkoverTriggered || activePhase === 'music') {
+        musicAudio.volume = Math.min(1.0, masterVolume * musicRatio);
+      }
+    }
+
+    async function toggleTalkOnlyMode(checked) {
+      if (checked && document.getElementById('musicOnlyCheck')) {
+        document.getElementById('musicOnlyCheck').checked = false;
+      }
+      await saveStationSettings();
+      renderPlaylistUI();
+      updatePhaseUI();
+      if (checked && activePhase === 'music') {
+        musicAudio.pause();
+        showToast(nrT('toastTalkOnlySkip'));
+        skipToNextSegment();
+      } else if (checked) {
+        showToast(nrT('toastTalkOnlyOn'));
+      } else {
+        showToast(nrT('toastStandardRestored'));
+      }
+    }
+
+    async function toggleMusicOnlyMode(checked) {
+      if (checked && document.getElementById('talkOnlyCheck')) {
+        document.getElementById('talkOnlyCheck').checked = false;
+      }
+      await saveStationSettings();
+      if (checked && (!currentPlaylist || currentPlaylist.length === 0) && cachedCatalog.length > 0) {
+        currentPlaylist = cachedCatalog.slice(0, 8);
+      }
+      renderPlaylistUI();
+      updatePhaseUI();
+      if (checked) {
+        djAudio.pause();
+        showToast(nrT('toastMusicOnlyOn'));
+        if (currentPlaylist && currentPlaylist.length > 0) {
+          playTrackAtIndex(0);
+        } else {
+          skipToNextSegment();
+        }
+      } else {
+        showToast(nrT('toastShowsRestored'));
+      }
+    }
+
+    async function toggleBroadcast() {
+      window._demoPreviewMode = null;
+      initAudioGraph();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+
+      const btn = document.getElementById('playBtn');
+      const badge = document.getElementById('onAirBadge');
+      const badgeText = document.getElementById('onAirText');
+
+      if (!isBroadcasting) {
+        isBroadcasting = true;
+        btn.innerHTML = nrT('btnPause');
+        btn.classList.add('playing');
+        badge.classList.add('live');
+        badgeText.textContent = nrT('onAirLive');
+
+        if (activePhase === 'idle' && window._latestNowPlaying) {
+          startSegmentPlayback(window._latestNowPlaying);
+        } else if (activePhase === 'dj') {
+          djAudio.play().catch(() => {});
+        } else if (activePhase === 'music') {
+          musicAudio.play().catch(() => {});
+        }
+      } else {
+        isBroadcasting = false;
+        btn.innerHTML = nrT('btnResume');
+        btn.classList.remove('playing');
+        badge.classList.remove('live');
+        badgeText.textContent = nrT('onAirPaused');
+        djAudio.pause();
+        musicAudio.pause();
+      }
+    }
+
+    function startSegmentPlayback(seg) {
+      if (!seg) return;
+      currentSegmentId = seg.id;
+      currentPlaylist = Array.isArray(seg.playlist) ? seg.playlist : [];
+      currentPlaylistIndex = 0;
+      talkoverTriggered = false;
+
+      const musicOnly = (document.getElementById('musicOnlyCheck') && document.getElementById('musicOnlyCheck').checked) || !!seg.music_only || !seg.dj_audio_url;
+      if (musicOnly && currentPlaylist.length === 0 && cachedCatalog.length > 0) {
+        currentPlaylist = cachedCatalog.slice(0, 8);
+      }
+
+      djAudio.pause();
+      musicAudio.pause();
+
+      if (musicOnly) {
+        document.getElementById('djProgressBar').style.width = '100%';
+        document.getElementById('djTimeLabel').textContent = nrT('djOff');
+        if (currentPlaylist.length > 0) {
+          playTrackAtIndex(0);
+        } else {
+          updatePhaseUI();
+          renderPlaylistUI();
+        }
+        return;
+      }
+
+      activePhase = 'dj';
+      djAudio.src = seg.dj_audio_url;
+      if (currentPlaylist.length > 0) {
+        musicAudio.src = currentPlaylist[0].audio_url || `/media/music/${currentPlaylist[0].filename}`;
+        musicAudio.load();
+      }
+
+      djAudio.volume = masterVolume;
+      musicAudio.volume = Math.min(1.0, masterVolume * musicRatio);
+
+      updatePhaseUI();
+      renderPlaylistUI();
+
+      if (isBroadcasting) {
+        djAudio.play().catch(err => console.warn('DJ play err:', err));
+      }
+    }
+
+    function playTrackAtIndex(idx) {
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      if (talkOnly || !currentPlaylist || idx < 0 || idx >= currentPlaylist.length) {
+        skipToNextSegment();
+        return;
+      }
+      currentPlaylistIndex = idx;
+      activePhase = 'music';
+      djAudio.pause();
+      document.getElementById('djProgressBar').style.width = '100%';
+
+      const tr = currentPlaylist[currentPlaylistIndex];
+      musicAudio.src = tr.audio_url || `/media/music/${tr.filename}`;
+      musicAudio.volume = Math.min(1.0, masterVolume * musicRatio);
+      updatePhaseUI();
+      renderPlaylistUI();
+
+      if (isBroadcasting) {
+        musicAudio.play().catch(err => console.warn('Music play err:', err));
+      }
+    }
+
+    function skipToNextTrackInPlaylist() {
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      if (talkOnly || !currentPlaylist || currentPlaylist.length === 0) {
+        skipToNextSegment();
+        return;
+      }
+      if (activePhase === 'dj') {
+        playTrackAtIndex(0);
+      } else if (currentPlaylistIndex + 1 < currentPlaylist.length) {
+        playTrackAtIndex(currentPlaylistIndex + 1);
+      } else {
+        skipToNextSegment();
+      }
+    }
+
+    function pluralTracks(n) {
+      if (nrLang() === 'ru') {
+        if (!n || n <= 0) return '0 треков (серия программ)';
+        if (n === 1) return '1 трек';
+        if (n >= 2 && n <= 4) return `${n} трека`;
+        return `${n} треков`;
+      }
+      if (!n || n <= 0) return '0 tracks (talk series)';
+      if (n === 1) return '1 track';
+      return `${n} tracks`;
+    }
+
+    function updatePhaseUI() {
+      const djCard = document.getElementById('phaseDjCard');
+      const musicCard = document.getElementById('phaseMusicCard');
+      const orbTitle = document.getElementById('orbStateTitle');
+      const musicPhaseTitle = document.getElementById('musicPhaseTitle');
+      const djPhaseTitle = document.getElementById('djPhaseTitle');
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      const musicOnly = document.getElementById('musicOnlyCheck') && document.getElementById('musicOnlyCheck').checked;
+
+      djCard.classList.toggle('active-dj', activePhase === 'dj' || window._demoPreviewMode === 'live');
+      musicCard.classList.toggle('active-music', activePhase === 'music');
+
+      const totalTracks = currentPlaylist.length;
+      const curTrack = currentPlaylist[currentPlaylistIndex] || {};
+      const seg = window._latestNowPlaying || {};
+      const rTitle = seg.rubric_title || (nrLang() === 'ru' ? 'Выпуск Нейро-Сферы' : 'Neuro-Sphere Segment');
+      const blocksCount = (seg.lines || []).length;
+      if (djPhaseTitle) {
+        if (musicOnly || seg.music_only) {
+          djPhaseTitle.textContent = nrT('djMuted');
+        } else {
+          djPhaseTitle.textContent = nrT('djPhaseFmt', { title: rTitle, count: blocksCount });
+        }
+      }
+
+      if (talkOnly || totalTracks === 0) {
+        musicPhaseTitle.textContent = nrT('musicNoBreak');
+      } else {
+        musicPhaseTitle.textContent = nrT('musicPhaseFmt', {
+          tracks: pluralTracks(totalTracks),
+          idx: currentPlaylistIndex + 1,
+          total: totalTracks,
+          artist: curTrack.artist || '',
+          title: curTrack.title || ''
+        });
+      }
+
+      if (activePhase === 'dj' || window._demoPreviewMode === 'live') {
+        orbTitle.textContent = nrT('orbOnAir', { rubric: rTitle.toUpperCase() });
+        orbTitle.style.color = '#00f0ff';
+      } else if (activePhase === 'music') {
+        orbTitle.textContent = nrT('orbMusicSet', {
+          idx: currentPlaylistIndex + 1,
+          total: totalTracks,
+          artist: curTrack.artist || '',
+          title: curTrack.title || ''
+        });
+        orbTitle.style.color = '#c4b5fd';
+      } else {
+        orbTitle.textContent = nrT('orbStandby');
+        orbTitle.style.color = 'var(--accent-cyan)';
+      }
+    }
+
+    function renderPlaylistUI() {
+      const box = document.getElementById('playlistContainer');
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      if (talkOnly || currentPlaylist.length === 0) {
+        document.getElementById('playlistCounter').textContent = nrT('playlistZeroCounter');
+        box.innerHTML = `
+          <div style="padding:10px 12px;border-radius:9px;background:rgba(0,240,255,0.06);border:1px dashed rgba(0,240,255,0.35);font-size:12.5px;color:#cbd5e1;">
+            ${nrT('playlistTalkOnlyHtml')}
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('playlistCounter').textContent = nrT('playlistCountInBlock', { tracks: pluralTracks(currentPlaylist.length) });
+      box.innerHTML = currentPlaylist.map((tr, idx) => {
+        const isAct = activePhase === 'music' && idx === currentPlaylistIndex;
+        const ytLink = tr.youtube_url
+          ? `<a href="${tr.youtube_url}" target="_blank" class="mini-badge" onclick="event.stopPropagation()">YouTube ↗</a>`
+          : `<span class="mini-badge">${tr.source || 'Audio'}</span>`;
+        return `
+          <div class="pl-track-row ${isAct ? 'active' : ''}" onclick="playTrackAtIndex(${idx})">
+            <div>
+              <strong>${idx + 1}. ${tr.artist} — ${tr.title}</strong>
+              <span style="color:var(--text-muted);font-size:11.5px;margin-left:8px;">${tr.genre || ''}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${isAct ? `<span class="mini-badge" style="background:rgba(0,240,255,0.2);color:#00f0ff;">${nrT('badgePlaying')}</span>` : ''}
+              ${ytLink}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    djAudio.addEventListener('timeupdate', () => {
+      const cur = djAudio.currentTime || 0;
+      const dur = djAudio.duration || 1;
+      const pct = Math.min(100, (cur / dur) * 100);
+      document.getElementById('djProgressBar').style.width = `${pct}%`;
+      document.getElementById('djTimeLabel').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+
+      const useTalkover = document.getElementById('talkoverCheck').checked;
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+      const remaining = dur - cur;
+      if (!talkOnly && currentPlaylist.length > 0 && useTalkover && !talkoverTriggered && dur > 4.0 && remaining <= 2.2 && remaining > 0.1 && isBroadcasting) {
+        talkoverTriggered = true;
+        musicAudio.volume = Math.min(1.0, masterVolume * musicRatio * 0.2);
+        musicAudio.play().catch(() => {});
+      }
+    });
+
+    djAudio.addEventListener('ended', () => {
+      document.getElementById('djProgressBar').style.width = '100%';
+      const talkOnly = document.getElementById('talkOnlyCheck') && document.getElementById('talkOnlyCheck').checked;
+
+      if (talkOnly || !currentPlaylist || currentPlaylist.length === 0) {
+        skipToNextSegment();
+        return;
+      }
+
+      activePhase = 'music';
+      currentPlaylistIndex = 0;
+      updatePhaseUI();
+      renderPlaylistUI();
+
+      if (!isBroadcasting) return;
+
+      const targetMusicVol = Math.min(1.0, masterVolume * musicRatio);
+      if (talkoverTriggered && !musicAudio.paused) {
+        let step = 0;
+        const fadeTimer = setInterval(() => {
+          step++;
+          const ratio = 0.2 + (0.8 * (step / 12));
+          musicAudio.volume = Math.min(targetMusicVol, targetMusicVol * ratio);
+          if (step >= 12) clearInterval(fadeTimer);
+        }, 100);
+      } else {
+        musicAudio.volume = targetMusicVol;
+        musicAudio.play().catch(() => {});
+      }
+    });
+
+    musicAudio.addEventListener('timeupdate', () => {
+      const cur = musicAudio.currentTime || 0;
+      const dur = musicAudio.duration || 1;
+      const pct = Math.min(100, (cur / dur) * 100);
+      document.getElementById('musicProgressBar').style.width = `${pct}%`;
+      document.getElementById('musicTimeLabel').textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+    });
+
+    musicAudio.addEventListener('ended', () => {
+      document.getElementById('musicProgressBar').style.width = '100%';
+      if (currentPlaylistIndex + 1 < currentPlaylist.length) {
+        playTrackAtIndex(currentPlaylistIndex + 1);
+      } else {
+        skipToNextSegment();
+      }
+    });
+
+    async function skipToNextSegment() {
+      if (advancingLock) return;
+      advancingLock = true;
+      try {
+        const res = await fetch('/api/next', { method: 'POST' });
+        const data = await res.json();
+        if (data.now_playing) {
+          window._latestNowPlaying = data.now_playing;
+          renderNowPlaying(data.now_playing);
+          startSegmentPlayback(data.now_playing);
+        }
+        await pollStatus();
+      } catch (e) {
+        console.error(e);
+      } finally {
+        advancingLock = false;
+      }
+    }
+
+    function renderNowPlaying(seg) {
+      if (!seg) return;
+      document.getElementById('showNameText').textContent = `${seg.show_name || nrT('showSubDefault')} · ${nrT('showSubSuffix')}`;
+      document.getElementById('engineBadge').textContent = seg.engine || 'AI Neural Core v3.0';
+      document.getElementById('rubricTag').textContent = seg.rubric_title || seg.rubric;
+
+      currentPlaylist = seg.playlist || (seg.track ? [seg.track] : []);
+      const fPill = document.getElementById('formatPill');
+      if (fPill) {
+        fPill.textContent = `🌐 ${seg.rubric_title || nrT('formatDefault')} · ${nrT('formatInSet')}: ${pluralTracks(currentPlaylist.length)}`;
+      }
+      renderPlaylistUI();
+      updatePhaseUI();
+
+      const dBox = document.getElementById('dialogueContainer');
+      const linesArr = seg.lines || [];
+      const musicOnly = (document.getElementById('musicOnlyCheck') && document.getElementById('musicOnlyCheck').checked) || !!seg.music_only;
+      if (musicOnly || linesArr.length === 0) {
+        dBox.innerHTML = `
+          <div style="padding:12px 14px;border-radius:9px;background:rgba(139,92,246,0.08);border:1px dashed rgba(139,92,246,0.4);font-size:13px;color:#e2e8f0;">
+            ${nrT('musicOnlyTeleprompter')}
+          </div>
+        `;
+      } else {
+        dBox.innerHTML = linesArr.map((line, idx) => {
+          const isOrion = line.speaker === 'orion';
+          const subHeader = line.subtitle
+            ? `<div style="font-size:12px;font-weight:700;color:#e2e8f0;margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,0.07);">📌 ${line.subtitle}</div>`
+            : '';
+          const pauseLabel = idx < linesArr.length - 1
+            ? `<div style="text-align:center;font-size:11px;color:var(--text-muted);padding:3px 0;opacity:0.75;">─── ✦ ${line.pause_after === 'chapter' ? nrT('pauseChapter') : nrT('pauseTopic')} ✦ ───</div>`
+            : '';
+          return `
+            <div class="dialogue-line ${isOrion ? 'orion' : 'aura'}">
+              <span class="speaker-name">${isOrion ? nrT('speakerOrion') : nrT('speakerAura')}</span>
+              ${subHeader}
+              <div style="line-height:1.6;">${line.text}</div>
+            </div>
+            ${pauseLabel}
+          `;
+        }).join('');
+      }
+
+      const nBox = document.getElementById('newsCardsContainer');
+      const items = seg.news_items || [];
+      if (items.length === 0) {
+        nBox.style.display = 'none';
+        nBox.innerHTML = '';
+      } else {
+        nBox.style.display = 'grid';
+        nBox.innerHTML = items.map(n => {
+          const catBadge = n.category === 'economy' ? nrT('catEconomy')
+            : n.category === 'science' ? nrT('catScience')
+            : nrT('catWorld');
+          return `
+            <div class="news-source-card">
+              <div style="font-size:10.5px;color:var(--text-muted);margin-bottom:2px;">${catBadge} · ${n.source}</div>
+              <div style="font-weight:600;color:#fff;margin-bottom:3px;">${n.title}</div>
+              ${n.link ? `<a href="${n.link}" target="_blank">${nrT('openOriginal')}</a>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      const dec = seg.decisions || {};
+      document.getElementById('decInfo').textContent = dec.info_decision || '—';
+      document.getElementById('decMusic').textContent = dec.music_decision || '—';
+      document.getElementById('decScript').textContent = dec.script_decision || '—';
+      document.getElementById('decAudio').textContent = dec.audio_decision || '—';
+    }
+
+    async function pollStatus(forceFullRender) {
+      try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+
+        if (data.catalog) {
+          cachedCatalog = data.catalog;
+          document.getElementById('catalogPill').textContent = nrT('catalogPill', { count: data.catalog.length });
+          if (document.getElementById('cacheModal').classList.contains('open')) {
+            renderCacheList();
+          }
+        }
+
+        if (data.now_playing) {
+          window._latestNowPlaying = data.now_playing;
+          if (forceFullRender || currentSegmentId !== data.now_playing.id) {
+            renderNowPlaying(data.now_playing);
+            if (!forceFullRender && (isBroadcasting || activePhase === 'idle')) {
+              currentSegmentId = data.now_playing.id;
+              if (isBroadcasting) startSegmentPlayback(data.now_playing);
+            }
+          }
+        }
+
+        if (data.pipeline) {
+          const p = data.pipeline;
+          document.getElementById('pipelineUpdated').textContent = p.updated_at || '';
+          document.getElementById('pipelineStageLabel').textContent = p.label || '';
+          document.getElementById('pipelineStageDetail').textContent = p.detail || '';
+
+          for (let i = 1; i <= 4; i++) {
+            const el = document.getElementById(`step${i}`);
+            el.classList.remove('active', 'done');
+            if (p.step === 5 || i < p.step) el.classList.add('done');
+            else if (i === p.step) el.classList.add('active');
+          }
+        }
+
+        const qBox = document.getElementById('upNextContainer');
+        const upNext = data.up_next || [];
+        if (upNext.length === 0) {
+          qBox.innerHTML = `
+            <div class="queue-item">
+              <div>
+                <strong>${nrT('queuePreparingTitle')}</strong>
+                <div style="color:var(--text-muted);font-size:11.5px;">${nrT('queuePreparingDesc')}</div>
+              </div>
+            </div>`;
+        } else {
+          qBox.innerHTML = upNext.map((seg, idx) => {
+            const plCount = (seg.playlist || []).length;
+            return `
+              <div class="queue-item">
+                <div>
+                  <strong style="color:#fff;display:block;">#${idx + 1} · ${seg.rubric_title} (${seg.dj_duration}${nrT('secUnit')})</strong>
+                  <span style="color:var(--text-muted);font-size:11.5px;">
+                    ${nrT('queuePlaylistLabel', { tracks: pluralTracks(plCount) })} ${(seg.playlist || []).map(tr => tr.artist + ' — ' + tr.title).join(' → ')}
+                  </span>
+                </div>
+                <span class="ready-pill">✓ ${pluralTracks(plCount).toUpperCase()}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        if (data.settings && (!window._settingsInitialized || forceFullRender)) {
+          if (!window._settingsInitialized) {
+            window._settingsInitialized = true;
+            document.getElementById('vibeSelect').value = data.settings.station_vibe || 'auto';
+            if (document.getElementById('customVibeInput')) {
+              document.getElementById('customVibeInput').value = data.settings.custom_vibe_query || '';
+            }
+            document.getElementById('hostSelect').value = data.settings.host_mode || 'duet';
+            if (document.getElementById('focusSelect')) {
+              document.getElementById('focusSelect').value = data.settings.program_focus || 'balanced';
+            }
+            if (document.getElementById('customFocusInput')) {
+              document.getElementById('customFocusInput').value = data.settings.custom_program_query || '';
+            }
+            if (document.getElementById('depthSelect')) {
+              document.getElementById('depthSelect').value = data.settings.segment_depth || 'dynamic';
+            }
+            if (document.getElementById('talkOnlyCheck')) {
+              document.getElementById('talkOnlyCheck').checked = !!data.settings.talk_only_mode;
+            }
+            if (document.getElementById('musicOnlyCheck')) {
+              document.getElementById('musicOnlyCheck').checked = !!data.settings.music_only_mode;
+            }
+          }
+          renderRssList(data.settings.rss_feeds || []);
+        }
+      } catch (e) {
+        console.warn('Status poll error:', e);
+      }
+    }
+
+    function renderRssList(feeds) {
+      const box = document.getElementById('rssListContainer');
+      box.innerHTML = feeds.map(f => `
+        <div class="list-row">
+          <span>${f.enabled ? '🟢' : '⚪'} <strong>${f.name}</strong></span>
+          <button class="btn" style="padding:3px 9px;font-size:11px;" onclick="toggleRss('${f.id}')">
+            ${f.enabled ? nrT('rssOff') : nrT('rssOn')}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function searchYoutubeNow() {
+      const inp = document.getElementById('ytSearchInput');
+      const query = inp.value.trim();
+      if (!query) return;
+      inp.value = '';
+      showToast(nrT('toastYtSearching', { query }));
+      try {
+        const res = await fetch('/api/youtube/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query })
+        });
+        const data = await res.json();
+        if (data.ok && data.track) {
+          currentPlaylist.push(data.track);
+          renderPlaylistUI();
+          showToast(nrT('toastYtAdded', { artist: data.track.artist, title: data.track.title }));
+          pollStatus();
+        } else {
+          showToast(nrT('toastYtNotFound'));
+        }
+      } catch (e) {
+        showToast(nrT('toastYtErr'));
+      }
+    }
+
+    async function sendCustomTopic() {
+      const inp = document.getElementById('customTopicInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      await fetch('/api/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: text })
+      });
+      showToast(nrT('toastReqQueued'));
+      pollStatus();
+    }
+
+    function onFocusSelectChange() {
+      const focus = document.getElementById('focusSelect').value;
+      if (focus === 'custom' || focus === 'custom_news') {
+        const inp = document.getElementById('customFocusInput');
+        if (inp) inp.focus();
+      }
+      saveStationSettings();
+    }
+
+    async function applyCustomFocus() {
+      const inp = document.getElementById('customFocusInput');
+      const customVal = inp ? inp.value.trim() : '';
+      const sel = document.getElementById('focusSelect');
+      if (customVal && sel.value !== 'custom' && sel.value !== 'custom_news') {
+        sel.value = 'custom';
+      }
+      await saveStationSettings();
+      if (customVal) {
+        const label = sel.value === 'custom_news' ? nrT('toastFocusNews') : nrT('toastFocusVector');
+        showToast(nrT('toastFocusApplied', { label, val: customVal }));
+      }
+    }
+
+    function onVibeSelectChange() {
+      const vibe = document.getElementById('vibeSelect').value;
+      if (vibe === 'custom') {
+        const inp = document.getElementById('customVibeInput');
+        if (inp) inp.focus();
+      }
+      saveStationSettings();
+    }
+
+    async function applyCustomVibe() {
+      const inp = document.getElementById('customVibeInput');
+      const customVal = inp ? inp.value.trim() : '';
+      if (customVal) {
+        document.getElementById('vibeSelect').value = 'custom';
+      }
+      await saveStationSettings();
+      if (customVal) {
+        showToast(nrT('toastVibeApplied', { val: customVal }));
+      }
+    }
+
+    async function saveStationSettings() {
+      const vibe = document.getElementById('vibeSelect').value;
+      const customVibeEl = document.getElementById('customVibeInput');
+      const custom_vibe_query = customVibeEl ? customVibeEl.value.trim() : '';
+      const host = document.getElementById('hostSelect').value;
+      const focusEl = document.getElementById('focusSelect');
+      const program_focus = focusEl ? focusEl.value : 'balanced';
+      const customFocusEl = document.getElementById('customFocusInput');
+      const custom_program_query = customFocusEl ? customFocusEl.value.trim() : '';
+      const depthEl = document.getElementById('depthSelect');
+      const segment_depth = depthEl ? depthEl.value : 'dynamic';
+      const talkOnlyEl = document.getElementById('talkOnlyCheck');
+      const talk_only_mode = talkOnlyEl ? talkOnlyEl.checked : false;
+      const musicOnlyEl = document.getElementById('musicOnlyCheck');
+      const music_only_mode = musicOnlyEl ? musicOnlyEl.checked : false;
+
+      await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          station_vibe: vibe,
+          custom_vibe_query,
+          host_mode: host,
+          program_focus,
+          custom_program_query,
+          segment_depth,
+          talk_only_mode,
+          music_only_mode
+        })
+      });
+      showToast(nrT('toastSettingsSaved'));
+    }
+
+    async function toggleRss(feedId) {
+      const res = await fetch('/api/rss/toggle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: feedId })
+      });
+      const data = await res.json();
+      renderRssList(data.rss_feeds || []);
+    }
+
+    async function addRssFeed() {
+      const name = document.getElementById('rssNameInput').value.trim();
+      const url = document.getElementById('rssUrlInput').value.trim();
+      if (!name || !url) return;
+      document.getElementById('rssNameInput').value = '';
+      document.getElementById('rssUrlInput').value = '';
+      const res = await fetch('/api/rss/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, url })
+      });
+      const data = await res.json();
+      renderRssList(data.rss_feeds || []);
+      showToast(nrT('toastRssAdded'));
+    }
+
+    function openCacheModal() {
+      document.getElementById('cacheModal').classList.add('open');
+      renderCacheList();
+    }
+
+    function closeCacheModal() {
+      document.getElementById('cacheModal').classList.remove('open');
+    }
+
+    function renderCacheList() {
+      const box = document.getElementById('cacheListContainer');
+      const q = (document.getElementById('cacheFilterInput').value || '').toLowerCase().trim();
+      const filtered = cachedCatalog.filter(tr => {
+        if (!q) return true;
+        return (
+          (tr.title || '').toLowerCase().includes(q) ||
+          (tr.artist || '').toLowerCase().includes(q) ||
+          (tr.source || '').toLowerCase().includes(q) ||
+          (tr.filename || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<div style="padding:16px;color:var(--text-muted);text-align:center;">${nrT('cacheEmpty')}</div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(tr => {
+        const ytBadge = tr.youtube_url
+          ? `<a href="${tr.youtube_url}" target="_blank" class="mini-badge">YouTube ↗</a>`
+          : `<span class="mini-badge">${tr.source || 'Local'}</span>`;
+        const safeFn = (tr.filename || '').replace(/'/g, "\\'");
+        return `
+          <div class="cache-row">
+            <div style="flex:1;min-width:220px;">
+              <strong style="color:#fff;font-size:13.5px;">${tr.artist} — ${tr.title}</strong>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                ${ytBadge}
+                <span>${nrT('cacheFileLabel')}: ${tr.filename}</span>
+                ${tr.size_mb ? `<span>· ${tr.size_mb} ${nrT('mbUnit')}</span>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn" style="padding:5px 10px;font-size:11.5px;" onclick="playFromCacheNow('${safeFn}')">
+                ${nrT('btnCachePlay')}
+              </button>
+              <button class="btn" style="padding:5px 10px;font-size:11.5px;" onclick="addFromCacheToSet('${safeFn}')">
+                ${nrT('btnCacheAdd')}
+              </button>
+              <button class="btn btn-danger" style="padding:5px 10px;font-size:11.5px;" onclick="deleteTrackFromCache('${safeFn}')">
+                ${nrT('btnCacheDelete')}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function playFromCacheNow(filename) {
+      const tr = cachedCatalog.find(item => item.filename === filename);
+      if (!tr) return;
+      currentPlaylist.push(tr);
+      renderPlaylistUI();
+      playTrackAtIndex(currentPlaylist.length - 1);
+      showToast(nrT('toastPlayCache', { artist: tr.artist, title: tr.title }));
+    }
+
+    function addFromCacheToSet(filename) {
+      const tr = cachedCatalog.find(item => item.filename === filename);
+      if (!tr) return;
+      currentPlaylist.push(tr);
+      renderPlaylistUI();
+      showToast(nrT('toastAddCache', { artist: tr.artist, title: tr.title }));
+    }
+
+    async function deleteTrackFromCache(filename) {
+      const res = await fetch('/api/music/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ filename })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        cachedCatalog = data.catalog || [];
+        currentPlaylist = currentPlaylist.filter(tr => tr.filename !== filename);
+        renderPlaylistUI();
+        renderCacheList();
+        document.getElementById('catalogPill').textContent = nrT('catalogPill', { count: cachedCatalog.length });
+        showToast(nrT('toastDeletedCache', { filename }));
+      }
+    }
+
+    async function uploadMp3File(input) {
+      if (!input.files || !input.files[0]) return;
+      const formData = new FormData();
+      formData.append('file', input.files[0]);
+      showToast(nrT('toastUploading'));
+      const res = await fetch('/api/music/upload', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      if (data.ok) {
+        showToast(nrT('toastUploaded', { filename: data.filename }));
+        await pollStatus();
+        renderCacheList();
+      }
+    }
+
+    window.addEventListener('nr:langchange', () => {
+      syncPlaybackStatusLabels();
+      pollStatus(true);
+    });
+
+    syncPlaybackStatusLabels();
+    pollStatus();
+    setInterval(pollStatus, 2000);
+  </script>
+</body>
+</html>
